@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperGet — a fast download manager for Windows</title>
+<meta name="description" content="HyperGet splits every download across up to 32 connections, survives dropped Wi-Fi and picks up exactly where it stopped. Free for Windows 10 and 11.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="HyperGet — download faster, never start over">
+<meta property="og:description" content="A free, fast, resumable download manager for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dx-ninja.github.io/HyperGet/">
+<meta property="og:image" content="https://dx-ninja.github.io/HyperGet/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url(assets/fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(assets/fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#070918;--panel:rgba(18,23,58,.7);--line:rgba(120,135,255,.2);--text:#e6eaff;--dim:#9aa3d4;--acc:#21e8ff;--acc2:#7c5cff;--hot:#ff3fa4;--ok:#a6ff4d;--d:"Chakra Petch",system-ui,sans-serif;--u:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 80% -5%,rgba(124,92,255,.22),transparent 60%),radial-gradient(800px 500px at -5% 30%,rgba(33,232,255,.1),transparent 60%),var(--bg);color:var(--text);font:400 16px/1.6 var(--u);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px var(--d);letter-spacing:.04em;color:var(--text);text-decoration:none}.brand img{width:30px;height:30px}
+nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-weight:500}nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding:44px 0 70px}
+h1{font:700 clamp(38px,5.4vw,62px)/1.04 var(--d);margin:0 0 20px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc2) 60%,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--dim);margin:0 0 28px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font:600 16px var(--u);text-decoration:none;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04);transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a;border:0;box-shadow:0 10px 40px -8px rgba(33,232,255,.55)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meta{margin:14px 0 0;color:var(--dim);font-size:14px}
+.live{margin-top:34px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.live .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;color:var(--dim);font-size:14px}.live b{font:600 22px var(--d);color:var(--text);font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(48,1fr);gap:3px;height:16px}.cells i{border-radius:3px;background:rgba(130,145,255,.14);transition:background .25s,box-shadow .25s}.cells i.on{background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 8px rgba(33,232,255,.5)}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(33,232,255,.35),0 0 0 1px rgba(255,255,255,.03)}.shot img{display:block;width:100%;height:auto}
+section{padding:64px 0}h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--d);margin:0 0 14px}.sub{color:var(--dim);max-width:40em;margin:0 0 34px;font-size:17px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.card h3{font:600 20px var(--d);margin:0 0 8px}.card p{margin:0;color:var(--dim)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a;font:700 16px var(--d);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grid div{padding:18px;border:1px solid var(--line);border-radius:14px}.grid b{display:block;font:600 16px var(--d);margin-bottom:4px}.grid span{color:var(--dim);font-size:14.5px;line-height:1.5;display:block}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dl{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:36px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(33,232,255,.09),rgba(124,92,255,.1))}
+.dl ol{margin:0;padding-left:20px;color:var(--dim)}.dl li{margin-bottom:8px}.dl code,.verify code{font:500 13.5px ui-monospace,Consolas,monospace;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px;color:var(--text);overflow-wrap:anywhere}
+.note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--hot);background:rgba(255,63,164,.07);border-radius:0 10px 10px 0;color:var(--dim);font-size:14.5px}.note b{color:var(--text)}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;background:var(--panel)}summary{cursor:pointer;font:600 17px var(--d)}details p{margin:10px 0 0;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--dim);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px}footer b{color:var(--acc);font-family:var(--d)}footer a{color:var(--dim)}
+@media(max-width:900px){.hero,.dl,.shots{grid-template-columns:1fr}.three{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}nav a:not(.keep){display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.dl{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cells i,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet</a>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a><a class="keep" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">GitHub</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Download faster. <em>Never start over.</em></h1>
+    <p class="lead">HyperGet splits every file across up to 32 connections, rides out dropped Wi‑Fi, and picks up exactly where it stopped. Free for Windows.</p>
+    <div class="cta">
+      <a class="btn main" id="dlBtn" href="https://github.com/DX-NINJA/HyperGet/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+      <a class="btn" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">View on GitHub</a>
+    </div>
+    <p class="meta" id="dlMeta">Windows 10 and 11, 64‑bit. No ads, no account, no tracking.</p>
+    <div class="live" aria-hidden="true"><div class="row"><span>A file arriving in 48 pieces</span><b id="demoSpeed">0 MB/s</b></div><div class="cells" id="cells"></div></div>
+  </div>
+  <div class="shot"><img src="assets/app-main.webp" width="1200" height="780" alt="HyperGet window showing a live speed gauge, a throughput graph and downloads with segment progress bars"></div>
+</div>
+
+<section id="how">
+  <h2>Built so a download can’t quietly fail</h2>
+  <p class="sub">Most slow or broken downloads come down to one connection having a bad moment. HyperGet doesn’t depend on any single one.</p>
+  <div class="three">
+    <div class="card"><span class="num">1</span><h3>Split</h3><p>Each file is cut into blocks and fetched over many connections at once. When a connection finishes early, it takes half of the slowest block, so one slow link never holds you back.</p></div>
+    <div class="card"><span class="num">2</span><h3>Heal</h3><p>Dropped connection, a server error or a Wi‑Fi blip? HyperGet reconnects on its own and keeps going. It backs off politely if a server pushes back.</p></div>
+    <div class="card"><span class="num">3</span><h3>Resume</h3><p>Progress is saved to disk as it happens. Close the app, lose power or crash, and the download continues from the exact byte. Files are checked, not trusted.</p></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Everything you expect, none of the clutter</h2>
+  <p class="sub">A live speed gauge, a map of every piece of the file, and controls that stay out of your way.</p>
+  <div class="grid">
+    <div><b>1 to 32 connections</b><span>Choose per file, or set a default.</span></div>
+    <div><b>Queue and priority</b><span>Run a few at a time; push important ones first.</span></div>
+    <div><b>Speed limits</b><span>Cap everything, or just one download.</span></div>
+    <div><b>Schedule</b><span>Download only at night, then sleep or shut down.</span></div>
+    <div><b>Clipboard watch</b><span>Copy a link and HyperGet offers to grab it.</span></div>
+    <div><b>Checksum check</b><span>Paste a SHA‑256 or MD5 and it verifies for you.</span></div>
+    <div><b>Expired links</b><span>Swap in a fresh link and keep what you have.</span></div>
+    <div><b>Updates built in</b><span>New versions install themselves, after a checksum check.</span></div>
+    <div><b>Login and proxy</b><span>Sites that need a password, cookie or proxy.</span></div>
+    <div><b>Smart folders</b><span>Video, music, documents and more, sorted for you.</span></div>
+    <div><b>Browser extension</b><span>Send links from Chrome or Edge (included, beta).</span></div>
+    <div><b>Three themes</b><span>Cyan, Plasma or Lime.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>See every piece arrive</h2>
+  <p class="sub">Each download shows its file as a strip of blocks that fill in as connections deliver them. Open one to watch every connection’s speed.</p>
+  <div class="shots">
+    <div class="shot"><img src="assets/app-main.webp" loading="lazy" width="1200" height="780" alt="Download list with segment strips filling in"></div>
+    <div class="shot"><img src="assets/app-detail.webp" loading="lazy" width="1200" height="780" alt="A download opened to show per-connection speeds and controls"></div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="dl">
+    <div>
+      <h2>Get HyperGet</h2>
+      <p class="sub" style="margin-bottom:22px">Free. About 80 MB. Installs for your user account, no admin rights needed.</p>
+      <a class="btn main" id="dlBtn2" href="https://github.com/DX-NINJA/HyperGet/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+      <p class="meta" id="dlMeta2"></p>
+    </div>
+    <div>
+      <ol><li>Download the installer and run it.</li><li>If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>.</li><li>Open HyperGet and paste a link.</li></ol>
+      <div class="note"><b>Why the warning?</b> HyperGet isn’t code‑signed yet, because certificates cost money, so Windows calls the publisher “unknown”. You can check your download against the SHA‑256 on the release page: run <code>Get-FileHash .\HyperGet-Setup-*.exe</code> in PowerShell and compare.</div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. There are no ads, no account and no tracking, and there is nothing to unlock.</p></details>
+  <details><summary>Can every download be resumed?</summary><p>Only if the server allows it. Most do. When one doesn’t, HyperGet tells you while it downloads, and warns you before you pause.</p></details>
+  <details><summary>Does it do torrents or YouTube?</summary><p>Not torrents. Video sites such as YouTube work through the free yt‑dlp tool if you add it in Settings; this part is experimental.</p></details>
+  <details><summary>How do updates work?</summary><p>HyperGet checks this project’s GitHub releases, downloads the new installer, verifies its checksum and only then installs it. You can turn this off in Settings.</p></details>
+</section>
+</main>
+
+<footer>
+  <span>Made by <b>Ninja</b></span>
+  <span><a href="https://github.com/DX-NINJA/HyperGet/releases" rel="noopener">All releases</a> · <a href="https://github.com/DX-NINJA/HyperGet/issues" rel="noopener">Report a problem</a> · <a href="https://github.com/DX-NINJA" rel="noopener">github.com/DX-NINJA</a></span>
+</footer>
+</div>
+
+<script>
+(function () {
+  // Live download button: uses the newest GitHub release; falls back to the releases page.
+  fetch('https://api.github.com/repos/DX-NINJA/HyperGet/releases/latest').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rel) {
+    var a = (rel.assets || []).filter(function (x) { return /^HyperGet-Setup-.+\.exe$/i.test(x.name); })[0];
+    if (!a) return;
+    var text = 'Version ' + String(rel.tag_name).replace(/^v/, '') + ', ' + Math.round(a.size / 1048576) + ' MB';
+    ['dlBtn', 'dlBtn2'].forEach(function (id) { document.getElementById(id).href = a.browser_download_url; });
+    document.getElementById('dlMeta').textContent = text + '. Windows 10 and 11, 64‑bit. No ads, no account, no tracking.';
+    document.getElementById('dlMeta2').textContent = text;
+  }).catch(function () {});
+
+  // Decorative demo strip.
+  var box = document.getElementById('cells'), speed = document.getElementById('demoSpeed'), cells = [], i;
+  for (i = 0; i < 48; i++) { var c = document.createElement('i'); box.appendChild(c); cells.push(c); }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, filled = 0, order = cells.map(function (_, k) { return k; }).sort(function () { return Math.random() - 0.5; });
+  if (reduce) { cells.forEach(function (c, k) { if (k < 34) c.className = 'on'; }); speed.textContent = '42.7 MB/s'; return; }
+  setInterval(function () {
+    if (filled >= 48) { filled = 0; cells.forEach(function (c) { c.className = ''; }); order.sort(function () { return Math.random() - 0.5; }); }
+    for (var n = 0; n < 2 && filled < 48; n++) cells[order[filled++]].className = 'on';
+    speed.textContent = (28 + Math.random() * 22).toFixed(1) + ' MB/s';
+  }, 420);
+})();
+</script>
+</body>
+</html>
