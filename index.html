@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="qo9v6ThIyvh660fYYyvR4ilWlp2PwUe3v8_xTBsKrts" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperGet by DX-NINJA: free download manager for Windows with torrents, video and resume</title>
+<meta name="description" content="HyperGet is a free Windows download manager by DX-NINJA. It splits every file across up to 32 connections, resumes after dropped Wi-Fi, and handles torrents, magnet links and YouTube video. No ads, no account.">
+<link rel="canonical" href="https://dx-ninja.github.io/HyperGet/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="DX-NINJA">
+<meta name="color-scheme" content="dark">
+<script>document.documentElement.className="js";try{var m=localStorage.getItem("hg-accent");if(m)document.documentElement.dataset.accent=m}catch(e){}</script>
+<meta property="og:title" content="HyperGet by DX-NINJA: download faster, never start over">
+<meta property="og:site_name" content="HyperGet">
+<meta property="og:description" content="A free, fast, resumable download manager for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dx-ninja.github.io/HyperGet/">
+<meta property="og:image" content="https://dx-ninja.github.io/HyperGet/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url(assets/fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(assets/fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#070918;--panel:rgba(18,23,58,.7);--line:rgba(120,135,255,.2);--text:#e6eaff;--dim:#9aa3d4;--acc:#21e8ff;--acc2:#7c5cff;--hot:#ff3fa4;--ok:#a6ff4d;--d:"Chakra Petch",system-ui,sans-serif;--u:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 80% -5%,rgba(124,92,255,.22),transparent 60%),radial-gradient(800px 500px at -5% 30%,rgba(33,232,255,.1),transparent 60%),var(--bg);color:var(--text);font:400 16px/1.6 var(--u);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px var(--d);letter-spacing:.04em;color:var(--text);text-decoration:none}.brand img{width:30px;height:30px}
+nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-weight:500}nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding:44px 0 70px}
+h1{font:700 clamp(38px,5.4vw,62px)/1.04 var(--d);margin:0 0 20px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc2) 60%,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--dim);margin:0 0 28px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font:600 16px var(--u);text-decoration:none;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04);transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a;border:0;box-shadow:0 10px 40px -8px rgba(33,232,255,.55)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meta{margin:14px 0 0;color:var(--dim);font-size:14px}
+.live{margin-top:34px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.live .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;color:var(--dim);font-size:14px}.live b{font:600 22px var(--d);color:var(--text);font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(48,1fr);gap:3px;height:16px}.cells i{border-radius:3px;background:rgba(130,145,255,.14);transition:background .25s,box-shadow .25s}.cells i.on{background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 8px rgba(33,232,255,.5)}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(33,232,255,.35),0 0 0 1px rgba(255,255,255,.03)}.shot img{display:block;width:100%;height:auto}
+section{padding:64px 0}h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--d);margin:0 0 14px}.sub{color:var(--dim);max-width:40em;margin:0 0 34px;font-size:17px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.card h3{font:600 20px var(--d);margin:0 0 8px}.card p{margin:0;color:var(--dim)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a;font:700 16px var(--d);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grid div{padding:18px;border:1px solid var(--line);border-radius:14px}.grid b{display:block;font:600 16px var(--d);margin-bottom:4px}.grid span{color:var(--dim);font-size:14.5px;line-height:1.5;display:block}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dl{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:36px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(33,232,255,.09),rgba(124,92,255,.1))}
+.dl ol{margin:0;padding-left:20px;color:var(--dim)}.dl li{margin-bottom:8px}.dl code,.verify code{font:500 13.5px ui-monospace,Consolas,monospace;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px;color:var(--text);overflow-wrap:anywhere}
+.note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--hot);background:rgba(255,63,164,.07);border-radius:0 10px 10px 0;color:var(--dim);font-size:14.5px}.note b{color:var(--text)}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;background:var(--panel)}summary{cursor:pointer;font:600 17px var(--d)}details p{margin:10px 0 0;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--dim);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px}footer b{color:var(--acc);font-family:var(--d)}footer a{color:var(--dim)}
+@media(max-width:900px){.hero,.dl,.shots{grid-template-columns:1fr}.three{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}nav a:not(.keep){display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.dl{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cells i,.btn{transition:none}}
+
+/* ===== motion, themes, bands ===== */
+html[data-accent=plasma]{--acc:#ff3fa4;--acc2:#ffb938}html[data-accent=lime]{--acc:#a6ff4d;--acc2:#21e8ff}
+body{overflow-x:hidden}
+.btn.main{box-shadow:0 10px 40px -8px color-mix(in srgb,var(--acc) 55%,transparent)}
+.cells i.on{box-shadow:0 0 8px color-mix(in srgb,var(--acc) 55%,transparent)}
+.shot{box-shadow:0 40px 100px -30px color-mix(in srgb,var(--acc) 40%,transparent),0 0 0 1px rgba(255,255,255,.03)}
+.shot img{transition:filter .7s}html[data-accent=plasma] .shot img{filter:hue-rotate(135deg) saturate(1.1)}html[data-accent=lime] .shot img{filter:hue-rotate(-100deg)}
+a{color:var(--acc)}
+.hero{position:relative}.hero>*{position:relative;z-index:1}
+.pulse{position:absolute;z-index:0!important;left:50%;top:32%;width:100vw;height:190px;transform:translateX(-50%);pointer-events:none;overflow:visible}
+.pulse path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.pulse .p1{opacity:.16}.pulse .p2{stroke-dasharray:150 1250;animation:run 5.5s linear infinite;filter:drop-shadow(0 0 7px var(--acc)) drop-shadow(0 0 16px var(--acc))}
+@keyframes run{from{stroke-dashoffset:150}to{stroke-dashoffset:-1250}}
+h1 em{display:inline-block;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--acc) 50%,transparent))}
+.mood{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--dim);font-size:14px;flex-wrap:wrap}
+.sw{width:34px;height:22px;border-radius:7px;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.sw:hover{transform:scale(1.12)}.sw[aria-pressed=true]{border-color:#fff}
+.mood .btn{padding:7px 14px;font-size:14px}
+.rip{position:fixed;z-index:50;border-radius:50%;pointer-events:none;width:60px;height:60px;margin:-30px 0 0 -30px;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 35%,transparent),transparent 70%)}
+.marq{margin:10px calc(50% - 50vw) 0;overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.02);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mt{display:flex;gap:34px;width:max-content;animation:mq 42s linear infinite;font:600 22px var(--d);color:var(--text);white-space:nowrap}.marq:hover .mt{animation-play-state:paused}
+.mt i{font-style:normal;color:var(--acc);text-shadow:0 0 12px var(--acc)}@keyframes mq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:56px 0 8px}
+.stats div{padding:6px 0}.stats b{display:block;font:700 clamp(44px,6vw,72px)/1 var(--d);background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}.stats span{display:block;color:var(--dim);margin-top:6px;font-size:15px}
+section.band{position:relative;isolation:isolate}section.band::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%)}
+#features::before{background:linear-gradient(rgba(130,145,255,.06) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,rgba(130,145,255,.06) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc2) 12%,transparent) 50%,transparent)}
+#try::before{background:radial-gradient(800px 320px at 50% 0,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),#04050f}
+#download::before{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 34%,#070918),color-mix(in srgb,var(--acc2) 34%,#070918))}
+.sim{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.sim .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;color:var(--dim)}.sim .r b{font:700 28px var(--d);color:var(--text);font-variant-numeric:tabular-nums}
+.sim .cells{height:30px;margin-bottom:14px}.sim .cta{margin-top:18px}.sim .btn:disabled{opacity:.4;cursor:default;transform:none}
+.sim.off .cells i.on{background:#ff5470;box-shadow:0 0 8px #ff5470}.sim .st{font-weight:600}.sim.off .st{color:var(--hot)}
+.fine{margin:14px 0 0;color:var(--dim);font-size:13.5px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--rd,0s)}.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.pulse{top:48%}}
+@media(prefers-reduced-motion:reduce){.pulse .p2{animation:none;stroke-dasharray:none;opacity:.5;filter:none}.mt{animation:none;width:auto;flex-wrap:wrap;white-space:normal;font-size:18px;padding:0 24px}.js .rv{opacity:1;transform:none;transition:none}.shot img,.sw{transition:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HyperGet","alternateName":"HyperGet download manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Free download manager for Windows with multi-connection downloads, resume, torrents and video downloads.","url":"https://dx-ninja.github.io/HyperGet/","downloadUrl":"https://github.com/DX-NINJA/HyperGet/releases/latest","image":"https://dx-ninja.github.io/HyperGet/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DX-NINJA","url":"https://github.com/DX-NINJA"}}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet</a>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#try">Try it</a><a href="#faq">FAQ</a><a class="keep" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">GitHub</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <svg class="pulse" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path class="p1" d="M0 100H300l20-4 14-62 26 130 22-84 14 20H640l16-6 12-40 18 80 12-34H1200"/><path class="p2" d="M0 100H300l20-4 14-62 26 130 22-84 14 20H640l16-6 12-40 18 80 12-34H1200"/></svg>
+  <div>
+    <h1>Download faster. <em>Never start over.</em></h1>
+    <p class="lead">HyperGet splits every file across up to 32 connections, rides out dropped Wi‑Fi, and picks up exactly where it stopped. Free for Windows.</p>
+    <div class="cta">
+      <a class="btn main" id="dlBtn" href="https://github.com/DX-NINJA/HyperGet/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+      <a class="btn" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">View on GitHub</a>
+    </div>
+    <p class="meta" id="dlMeta">Windows 10 and 11, 64‑bit. No ads, no account, no tracking.</p>
+    <div class="mood" role="group" aria-label="Colour theme"><span>Pick a mood</span><button class="sw" type="button" data-a="cyan" aria-label="Cyan" aria-pressed="true" style="background:linear-gradient(135deg,#21e8ff,#7c5cff)"></button><button class="sw" type="button" data-a="plasma" aria-label="Plasma" aria-pressed="false" style="background:linear-gradient(135deg,#ff3fa4,#ffb938)"></button><button class="sw" type="button" data-a="lime" aria-label="Lime" aria-pressed="false" style="background:linear-gradient(135deg,#a6ff4d,#21e8ff)"></button><button class="btn" type="button" id="remix">Remix it</button></div>
+    <div class="live" aria-hidden="true"><div class="row"><span>A file arriving in 48 pieces</span><b id="demoSpeed">0 MB/s</b></div><div class="cells" id="cells"></div></div>
+  </div>
+  <div class="shot"><img src="assets/app-main.webp" width="1200" height="780" alt="HyperGet window showing a live speed gauge, a throughput graph and downloads with segment progress bars"></div>
+</div>
+
+<div class="marq" aria-hidden="true"><div class="mt" id="mt"><span>32 connections</span><i>◆</i><span>Resume anywhere</span><i>◆</i><span>Torrents and magnets</span><i>◆</i><span>YouTube and playlists</span><i>◆</i><span>Queue and priority</span><i>◆</i><span>Speed limits</span><i>◆</i><span>Schedule</span><i>◆</i><span>Checksum check</span><i>◆</i><span>Light and dark</span><i>◆</i><span>Built-in updates</span><i>◆</i></div></div>
+<div class="stats">
+  <div><b data-n="32">32</b><span>connections per file</span></div>
+  <div><b data-n="4">4</b><span>kinds of download: files, torrents, video, playlists</span></div>
+  <div><b data-n="3">3</b><span>colour themes</span></div>
+  <div><b data-n="0">0</b><span>ads, accounts or trackers</span></div>
+</div>
+
+<section id="how">
+  <h2>Built so a download can’t quietly fail</h2>
+  <p class="sub">Most slow or broken downloads come down to one connection having a bad moment. HyperGet doesn’t depend on any single one.</p>
+  <div class="three">
+    <div class="card"><span class="num">1</span><h3>Split</h3><p>Each file is cut into blocks and fetched over many connections at once. When a connection finishes early, it takes half of the slowest block, so one slow link never holds you back.</p></div>
+    <div class="card"><span class="num">2</span><h3>Heal</h3><p>Dropped connection, a server error or a Wi‑Fi blip? HyperGet reconnects on its own and keeps going. It backs off politely if a server pushes back.</p></div>
+    <div class="card"><span class="num">3</span><h3>Resume</h3><p>Progress is saved to disk as it happens. Close the app, lose power or crash, and the download continues from the exact byte. Files are checked, not trusted.</p></div>
+  </div>
+</section>
+
+<section id="features" class="band">
+  <h2>Everything you expect, none of the clutter</h2>
+  <p class="sub">A live speed gauge, a map of every piece of the file, and controls that stay out of your way.</p>
+  <div class="grid">
+    <div><b>1 to 32 connections</b><span>Choose per file, or set a default.</span></div>
+    <div><b>Queue and priority</b><span>Run a few at a time; push important ones first.</span></div>
+    <div><b>Speed limits</b><span>Cap everything, or just one download.</span></div>
+    <div><b>Schedule</b><span>Download only at night, then sleep or shut down.</span></div>
+    <div><b>Clipboard watch</b><span>Copy a link and HyperGet offers to grab it.</span></div>
+    <div><b>Checksum check</b><span>Paste a SHA‑256 or MD5 and it verifies for you.</span></div>
+    <div><b>YouTube and video</b><span>Pick a quality, save audio or subtitles, or take a whole playlist.</span></div>
+    <div><b>Updates built in</b><span>New versions install themselves, after a checksum check.</span></div>
+    <div><b>Login and proxy</b><span>Sites that need a password, cookie or proxy.</span></div>
+    <div><b>Light and dark</b><span>Three colour themes, a compact list and a floating speed widget.</span></div>
+    <div><b>Browser extension</b><span>Send links from Chrome or Edge (included, beta).</span></div>
+    <div><b>Torrents and magnet links</b><span>Built in, with seeding and upload limits.</span></div>
+  </div>
+</section>
+
+<section id="try" class="band">
+  <h2>Break it. Watch it recover.</h2>
+  <p class="sub">A small simulation of what HyperGet does with a real file. Pause it, or pull the plug on the Wi‑Fi, and see where it carries on from.</p>
+  <div class="sim" id="sim">
+    <div class="r"><span>ubuntu-24.04-desktop-amd64.iso</span><b id="sPct">0%</b></div>
+    <div class="cells" id="sCells" aria-hidden="true"></div>
+    <div class="r"><span class="st" id="sState" aria-live="polite">Ready</span><span id="sSpd">0 MB/s</span></div>
+    <div class="cta"><button class="btn main" type="button" id="sGo">Start</button><button class="btn" type="button" id="sPause">Pause</button><button class="btn" type="button" id="sDrop">Drop the Wi‑Fi</button><button class="btn" type="button" id="sReset">Start over</button></div>
+    <p class="fine">This is a demo on this page, not a real download. In the app the same thing happens with real bytes, saved to disk as they arrive.</p>
+  </div>
+</section>
+
+<section>
+  <h2>See every piece arrive</h2>
+  <p class="sub">Each download shows its file as a strip of blocks that fill in as connections deliver them. Open one to watch every connection’s speed.</p>
+  <div class="shots">
+    <div class="shot"><img src="assets/app-main.webp" loading="lazy" width="1200" height="780" alt="Download list with segment strips filling in"></div>
+    <div class="shot"><img src="assets/app-detail.webp" loading="lazy" width="1200" height="780" alt="A download opened to show per-connection speeds and controls"></div>
+  </div>
+</section>
+
+<section id="download" class="band">
+  <div class="dl">
+    <div>
+      <h2>Get HyperGet</h2>
+      <p class="sub" style="margin-bottom:22px">Free. About 80 MB. Installs for your user account, no admin rights needed.</p>
+      <a class="btn main" id="dlBtn2" href="https://github.com/DX-NINJA/HyperGet/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+      <p class="meta" id="dlMeta2"></p>
+    </div>
+    <div>
+      <ol><li>Download the installer and run it.</li><li>If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>.</li><li>Open HyperGet and paste a link.</li></ol>
+      <div class="note"><b>Why the warning?</b> HyperGet isn’t code‑signed yet, because certificates cost money, so Windows calls the publisher “unknown”. You can check your download against the SHA‑256 on the release page: run <code>Get-FileHash .\HyperGet-Setup-*.exe</code> in PowerShell and compare.</div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. There are no ads, no account and no tracking, and there is nothing to unlock.</p></details>
+  <details><summary>Can every download be resumed?</summary><p>Only if the server allows it. Most do. When one doesn’t, HyperGet tells you while it downloads, and warns you before you pause.</p></details>
+  <details><summary>Does it do torrents or YouTube?</summary><p>Yes to both. For torrents, paste a magnet link or open a .torrent file; they run on the open‑source aria2 engine, and Windows may ask to let it through the firewall. For YouTube and many other video sites, paste the link and pick a quality. The first time, HyperGet asks to download its video tools (about 110 MB, checked against published checksums) and then keeps them up to date. Sites change often, so a video that works today can break until the tool updates. Please only download things you have the right to: YouTube’s terms do not allow downloading videos unless you own them or have permission.</p></details>
+  <details><summary>How do updates work?</summary><p>HyperGet checks this project’s GitHub releases, downloads the new installer, verifies its checksum and only then installs it. You can turn this off in Settings.</p></details>
+</section>
+</main>
+
+<footer>
+  <span>Made by <b>Ninja</b></span>
+  <span><a href="https://github.com/DX-NINJA/HyperGet/releases" rel="noopener">All releases</a> · <a href="https://github.com/DX-NINJA/HyperGet/issues" rel="noopener">Report a problem</a> · <a href="https://github.com/DX-NINJA" rel="noopener">github.com/DX-NINJA</a></span>
+</footer>
+</div>
+
+<script>
+(function () {
+  // Live download button: uses the newest GitHub release; falls back to the releases page.
+  fetch('https://api.github.com/repos/DX-NINJA/HyperGet/releases/latest').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rel) {
+    var a = (rel.assets || []).filter(function (x) { return /^HyperGet-Setup-.+\.exe$/i.test(x.name); })[0];
+    if (!a) return;
+    var text = 'Version ' + String(rel.tag_name).replace(/^v/, '') + ', ' + Math.round(a.size / 1048576) + ' MB';
+    ['dlBtn', 'dlBtn2'].forEach(function (id) { document.getElementById(id).href = a.browser_download_url; });
+    document.getElementById('dlMeta').textContent = text + '. Windows 10 and 11, 64‑bit. No ads, no account, no tracking.';
+    document.getElementById('dlMeta2').textContent = text;
+  }).catch(function () {});
+
+  // Decorative demo strip.
+  var box = document.getElementById('cells'), speed = document.getElementById('demoSpeed'), cells = [], i;
+  for (i = 0; i < 48; i++) { var c = document.createElement('i'); box.appendChild(c); cells.push(c); }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, filled = 0, order = cells.map(function (_, k) { return k; }).sort(function () { return Math.random() - 0.5; });
+  if (reduce) { cells.forEach(function (c, k) { if (k < 34) c.className = 'on'; }); speed.textContent = '42.7 MB/s'; return; }
+  setInterval(function () {
+    if (filled >= 48) { filled = 0; cells.forEach(function (c) { c.className = ''; }); order.sort(function () { return Math.random() - 0.5; }); }
+    for (var n = 0; n < 2 && filled < 48; n++) cells[order[filled++]].className = 'on';
+    speed.textContent = (28 + Math.random() * 22).toFixed(1) + ' MB/s';
+  }, 420);
+})();
+</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = function (s, r) { return (r || document).querySelector(s); };
+  // marquee: repeat the strip so the loop has no seam
+  var mt = $('#mt'); mt.innerHTML += mt.innerHTML;
+  // colour themes + "Remix it"
+  var root = document.documentElement, sws = [].slice.call(document.querySelectorAll('.sw')), names = ['cyan', 'plasma', 'lime'];
+  function setAccent(a, ev) {
+    root.dataset.accent = a; sws.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === a)); });
+    try { localStorage.setItem('hg-accent', a); } catch (e) {}
+    if (reduce || !ev || !document.body.animate) return;
+    var r = document.createElement('div'); r.className = 'rip'; r.style.left = ev.clientX + 'px'; r.style.top = ev.clientY + 'px'; document.body.appendChild(r);
+    r.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(60)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = function () { r.remove(); };
+  }
+  sws.forEach(function (b) { b.onclick = function (e) { setAccent(b.dataset.a, e); }; });
+  $('#remix').onclick = function (e) { var k = names.indexOf(root.dataset.accent || 'cyan'); setAccent(names[(k + 1) % 3], e); };
+  setAccent(root.dataset.accent || 'cyan');
+  // scroll reveal
+  var els = [].slice.call(document.querySelectorAll('h2,.sub,.card,.grid>div,.shots .shot,.dl,.stats>div,.sim,details'));
+  els.forEach(function (el) { el.classList.add('rv'); el.style.setProperty("--rd", (([].indexOf.call(el.parentNode.children, el) % 6) * 0.07) + 's'); });
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 }) : null;
+  els.forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+  // big numbers count up once
+  if (!reduce && io) {
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      var to = +e.target.dataset.n, t0 = performance.now();
+      (function f(t) { var p = Math.min(1, (t - t0) / 1100); e.target.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+    }); }, { threshold: 0.6 });
+    [].forEach.call(document.querySelectorAll('.stats b'), function (b) { b.textContent = '0'; cio.observe(b); });
+  }
+  // the "break it" simulation
+  var box = $('#sCells'), cells = [], k, order = [], done = 0, mode = 'ready', timer = 0, sim = $('#sim');
+  for (k = 0; k < 48; k++) { var c = document.createElement('i'); box.appendChild(c); cells.push(c); order.push(k); }
+  var st = $('#sState'), pct = $('#sPct'), spd = $('#sSpd'), go = $('#sGo'), pa = $('#sPause'), dr = $('#sDrop'), rs = $('#sReset');
+  function shuffle() { order.sort(function () { return Math.random() - 0.5; }); }
+  function ui(text, sp) {
+    st.textContent = text; spd.textContent = sp; pct.textContent = Math.round(done / 48 * 100) + '%';
+    go.disabled = mode === 'run' || mode === 'off' || mode === 'done'; pa.disabled = mode !== 'run'; dr.disabled = mode !== 'run';
+    go.textContent = done && mode !== 'done' ? 'Resume' : 'Start'; sim.classList.toggle('off', mode === 'off');
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  function run() {
+    mode = 'run'; stop(); ui('Downloading', '38.4 MB/s');
+    timer = setInterval(function () {
+      for (var n = 0; n < 1 + (Math.random() < 0.5); n++) if (done < 48) cells[order[done++]].className = 'on';
+      if (done >= 48) { stop(); mode = 'done'; ui('Done. Checksum verified.', '0 MB/s'); return; }
+      ui('Downloading', (30 + Math.random() * 18).toFixed(1) + ' MB/s');
+    }, 150);
+  }
+  go.onclick = run;
+  pa.onclick = function () { stop(); mode = 'paused'; ui('Paused at ' + Math.round(done / 48 * 100) + '%. Nothing is lost.', '0 MB/s'); };
+  dr.onclick = function () {
+    stop(); mode = 'off'; ui('Wi‑Fi dropped. Reconnecting…', '0 MB/s');
+    setTimeout(function () { if (mode !== 'off') return; mode = 'run'; ui('Back online. Carrying on from ' + Math.round(done / 48 * 100) + '%', '0 MB/s'); setTimeout(function () { if (mode === 'run') run(); }, 700); }, 1800);
+  };
+  rs.onclick = function () { stop(); done = 0; cells.forEach(function (c) { c.className = ''; }); shuffle(); mode = 'ready'; ui('Ready', '0 MB/s'); };
+  shuffle(); ui('Ready', '0 MB/s');
+  if (!reduce && io) { var sio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sio.disconnect(); if (mode === 'ready') run(); } }, { threshold: 0.6 }); sio.observe(sim); }
+})();
+</script>
+</body>
+</html>
