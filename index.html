@@ -27,27 +27,32 @@
 @font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#070918;--panel:rgba(18,23,58,.7);--line:rgba(120,135,255,.2);--text:#e6eaff;--dim:#9aa3d4;--acc:#21e8ff;--acc2:#7c5cff;--hot:#ff3fa4;--ok:#a6ff4d;--d:"Chakra Petch",system-ui,sans-serif;--u:"IBM Plex Sans",system-ui,sans-serif}
+html[data-accent=plasma]{--acc:#ff3fa4;--acc2:#ffb938}
+html[data-accent=lime]{--acc:#a6ff4d;--acc2:#21e8ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 520px at 80% -5%,rgba(124,92,255,.22),transparent 60%),radial-gradient(800px 500px at -5% 30%,rgba(33,232,255,.1),transparent 60%),var(--bg);color:var(--text);font:400 16px/1.6 var(--u);-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;background:radial-gradient(900px 520px at 80% -5%,rgba(124,92,255,.22),transparent 60%),radial-gradient(800px 500px at -5% 30%,rgba(33,232,255,.1),transparent 60%),var(--bg);color:var(--text);font:400 16px/1.6 var(--u);-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
 .brand{display:flex;align-items:center;gap:10px;font:700 21px var(--d);letter-spacing:.04em;color:var(--text);text-decoration:none}.brand img{width:30px;height:30px}
 nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-weight:500}nav a:hover{color:var(--text)}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding:44px 0 70px}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding:44px 0 70px}.hero>*{position:relative}
 h1{font:700 clamp(38px,5.4vw,62px)/1.04 var(--d);margin:0 0 20px;letter-spacing:-.01em}
-h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc2) 60%,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{display:inline-block;font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc2) 60%,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--acc) 50%,transparent))}
 .lead{font-size:18px;color:var(--dim);margin:0 0 28px;max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font:600 16px var(--u);text-decoration:none;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04);transition:transform .15s,border-color .15s}
 .btn:hover{border-color:var(--acc);transform:translateY(-1px)}
-.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a;border:0;box-shadow:0 10px 40px -8px rgba(33,232,255,.55)}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a;border:0;box-shadow:0 10px 40px -8px color-mix(in srgb,var(--acc) 55%,transparent)}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .meta{margin:14px 0 0;color:var(--dim);font-size:14px}
 .live{margin-top:34px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .live .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;color:var(--dim);font-size:14px}.live b{font:600 22px var(--d);color:var(--text);font-variant-numeric:tabular-nums}
-.cells{display:grid;grid-template-columns:repeat(48,1fr);gap:3px;height:16px}.cells i{border-radius:3px;background:rgba(130,145,255,.14);transition:background .25s,box-shadow .25s}.cells i.on{background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 8px rgba(33,232,255,.5)}
-.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(33,232,255,.35),0 0 0 1px rgba(255,255,255,.03)}.shot img{display:block;width:100%;height:auto}
+.cells{display:grid;grid-template-columns:repeat(48,1fr);gap:3px;height:16px}.cells i{border-radius:3px;background:rgba(130,145,255,.14);transition:background .25s,box-shadow .25s}.cells i.on{background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 8px color-mix(in srgb,var(--acc) 55%,transparent)}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -30px color-mix(in srgb,var(--acc) 40%,transparent),0 0 0 1px rgba(255,255,255,.03)}
+.shot img{display:block;width:100%;height:auto;transition:filter .7s}
+html[data-accent=plasma] .shot img{filter:hue-rotate(135deg) saturate(1.1)}
+html[data-accent=lime] .shot img{filter:hue-rotate(-100deg)}
 section{padding:64px 0}h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--d);margin:0 0 14px}.sub{color:var(--dim);max-width:40em;margin:0 0 34px;font-size:17px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.card h3{font:600 20px var(--d);margin:0 0 8px}.card p{margin:0;color:var(--dim)}
@@ -56,27 +61,38 @@ section{padding:64px 0}h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--d);margin:0 
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .dl{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:36px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(33,232,255,.09),rgba(124,92,255,.1))}
 .dl ol{margin:0;padding-left:20px;color:var(--dim)}.dl li{margin-bottom:8px}.dl code,.verify code{font:500 13.5px ui-monospace,Consolas,monospace;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px;color:var(--text);overflow-wrap:anywhere}
+.cmd-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;vertical-align:middle}
+.copy-btn{font:500 12px var(--u);padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--acc);cursor:pointer;transition:border-color .15s,background .15s}
+.copy-btn:hover{border-color:var(--acc);background:rgba(33,232,255,.12)}
 .note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--hot);background:rgba(255,63,164,.07);border-radius:0 10px 10px 0;color:var(--dim);font-size:14.5px}.note b{color:var(--text)}
+.faq-search{width:100%;max-width:420px;margin:0 0 18px;padding:11px 15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:400 15px var(--u);outline:none;transition:border-color .15s}
+.faq-search:focus{border-color:var(--acc)}
+.faq-empty{display:none;color:var(--dim);font-size:15px;margin:8px 0}
+.dl-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rel-badge{display:inline-block;margin-bottom:12px;font-size:12.5px;padding:4px 11px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--acc)}
+.tb-presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tb-preset{font:500 12px var(--u);padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--dim);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.tb-preset:hover,.tb-preset.on{border-color:var(--acc);color:var(--text);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.b-act{font:600 12px var(--u);padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--acc);cursor:pointer;margin-left:auto;transition:border-color .15s}
+.b-act:hover{border-color:var(--acc)}
+.bwin:not(.go) .bfound{opacity:.45}
+.bfound{transition:opacity .45s .25s}
+.rel-file{margin:8px 0 0;font-size:12.5px;color:var(--dim)}
+.rel-file code{font:500 12px ui-monospace,Consolas,monospace;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;color:var(--text)}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:45;opacity:0;pointer-events:none;transform:translateY(10px);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(14,19,48,.88);color:var(--text);font:600 13px var(--u);cursor:pointer;backdrop-filter:blur(8px);transition:opacity .2s,transform .2s,border-color .15s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{border-color:var(--acc);color:var(--acc)}
+.lb-nav{display:inline-flex;gap:8px}
+.lb-nav button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;font:600 13px var(--u)}
+.lb-nav button:hover{border-color:var(--acc)}
 details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;background:var(--panel)}summary{cursor:pointer;font:600 17px var(--d)}details p{margin:10px 0 0;color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--dim);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px}footer b{color:var(--acc);font-family:var(--d)}footer a{color:var(--dim)}
-@media(max-width:900px){.hero,.dl,.shots{grid-template-columns:1fr}.three{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}nav a:not(.keep){display:none}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.dl{padding:24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cells i,.btn{transition:none}}
 
 /* ===== motion, themes, bands ===== */
-html[data-accent=plasma]{--acc:#ff3fa4;--acc2:#ffb938}html[data-accent=lime]{--acc:#a6ff4d;--acc2:#21e8ff}
-body{overflow-x:hidden}
-.btn.main{box-shadow:0 10px 40px -8px color-mix(in srgb,var(--acc) 55%,transparent)}
-.cells i.on{box-shadow:0 0 8px color-mix(in srgb,var(--acc) 55%,transparent)}
-.shot{box-shadow:0 40px 100px -30px color-mix(in srgb,var(--acc) 40%,transparent),0 0 0 1px rgba(255,255,255,.03)}
-.shot img{transition:filter .7s}html[data-accent=plasma] .shot img{filter:hue-rotate(135deg) saturate(1.1)}html[data-accent=lime] .shot img{filter:hue-rotate(-100deg)}
-a{color:var(--acc)}
-.hero{position:relative}.hero>*{position:relative;z-index:1}
-.pulse{position:absolute;z-index:0!important;left:50%;top:32%;width:100vw;height:190px;transform:translateX(-50%);pointer-events:none;overflow:visible}
+.pdiv{margin:6px calc(50% - 50vw) 0;height:70px;overflow:hidden;pointer-events:none}.pulse{display:block;width:100%;height:70px;overflow:visible}
 .pulse path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .pulse .p1{opacity:.16}.pulse .p2{stroke-dasharray:150 1250;animation:run 5.5s linear infinite;filter:drop-shadow(0 0 7px var(--acc)) drop-shadow(0 0 16px var(--acc))}
 @keyframes run{from{stroke-dashoffset:150}to{stroke-dashoffset:-1250}}
-h1 em{display:inline-block;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--acc) 50%,transparent))}
 .mood{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--dim);font-size:14px;flex-wrap:wrap}
 .sw{width:34px;height:22px;border-radius:7px;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.sw:hover{transform:scale(1.12)}.sw[aria-pressed=true]{border-color:#fff}
 .mood .btn{padding:7px 14px;font-size:14px}
@@ -90,41 +106,165 @@ section.band{position:relative;isolation:isolate}section.band::before{content:""
 #features::before{background:linear-gradient(rgba(130,145,255,.06) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,rgba(130,145,255,.06) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc2) 12%,transparent) 50%,transparent)}
 #try::before{background:radial-gradient(800px 320px at 50% 0,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),#04050f}
 #download::before{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 34%,#070918),color-mix(in srgb,var(--acc2) 34%,#070918))}
+.sim-tabs{display:inline-flex;gap:4px;padding:3px;margin-bottom:14px;border-radius:10px;border:1px solid var(--line);background:rgba(4,6,22,.55);flex-wrap:wrap}
+.sim-tab{font:600 12.5px var(--u);padding:5px 12px;border:0;border-radius:7px;background:transparent;color:var(--dim);cursor:pointer;transition:background .2s,color .2s}
+.sim-tab:hover{color:var(--text)}
+.sim-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a}
+.shot{cursor:pointer}
+.lb{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px;background:rgba(3,5,16,.86);backdrop-filter:blur(6px)}
+.lb.open{display:grid}
+.lb-box{position:relative;max-width:1040px;width:100%;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.lb-box img{display:block;width:100%;height:auto;border-radius:10px}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;color:var(--dim);font-size:14px}
+.lb-close{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font:600 13px var(--u)}
+.lb-close:hover{border-color:var(--acc)}
 .sim{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
 .sim .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;color:var(--dim)}.sim .r b{font:700 28px var(--d);color:var(--text);font-variant-numeric:tabular-nums}
 .sim .cells{height:30px;margin-bottom:14px}.sim .cta{margin-top:18px}.sim .btn:disabled{opacity:.4;cursor:default;transform:none}
 .sim.off .cells i.on{background:#ff5470;box-shadow:0 0 8px #ff5470}.sim .st{font-weight:600}.sim.off .st{color:var(--hot)}
 .fine{margin:14px 0 0;color:var(--dim);font-size:13.5px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--rd,0s)}.js .rv.in{opacity:1;transform:none}
-@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.pulse{top:48%}}
-@media(prefers-reduced-motion:reduce){.pulse .p2{animation:none;stroke-dasharray:none;opacity:.5;filter:none}.mt{animation:none;width:auto;flex-wrap:wrap;white-space:normal;font-size:18px;padding:0 24px}.js .rv{opacity:1;transform:none;transition:none}.shot img,.sw{transition:none}}
+
+/* ===== turbo gauge (hero) ===== */
+.turbo{padding:22px 22px 18px;border-radius:18px;box-shadow:0 18px 50px -22px color-mix(in srgb,var(--acc) 32%,transparent)}
+.tb-tabs{display:inline-flex;gap:4px;padding:3px;margin-bottom:14px;border-radius:10px;border:1px solid var(--line);background:rgba(4,6,22,.55)}
+.tb-tab{font:600 12.5px var(--u);padding:5px 12px;border:0;border-radius:7px;background:transparent;color:var(--dim);cursor:pointer;transition:background .2s,color .2s}
+.tb-tab:hover{color:var(--text)}
+.tb-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04061a}
+.tb-main{display:grid;grid-template-columns:minmax(0,195px) minmax(0,1fr);gap:22px;align-items:center}
+.tb-gauge{position:relative}.tb-gauge svg{display:block;width:100%;height:auto;overflow:visible}
+.tb-trk,.tb-arc{fill:none;stroke-width:10;stroke-linecap:round}.tb-trk{stroke:rgba(130,145,255,.16)}
+.tb-arc{stroke:var(--acc);filter:drop-shadow(0 0 7px var(--acc));transition:stroke-dashoffset .35s}
+#tbTicks line{stroke:rgba(150,160,230,.5);stroke-width:1.5}#tbTicks line.m{stroke:rgba(190,200,255,.8);stroke-width:2.2}
+#tbNd{transform-origin:110px 108px;transition:transform .35s cubic-bezier(.34,1.35,.5,1)}#tbNd line{stroke:var(--text);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--acc))}
+.tb-hub{fill:var(--bg);stroke:var(--text);stroke-width:3}
+.tb-num{text-align:center;margin-top:-4px}.tb-num b{font:700 36px var(--d);font-variant-numeric:tabular-nums}.tb-num span{margin-left:6px;color:var(--dim);font-size:13px}
+.tb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--dim);font-size:14px;margin-bottom:8px}.tb-top b{color:var(--acc);font-variant-numeric:tabular-nums}.tb-eff{font-size:12px;color:var(--ok);font-variant-numeric:tabular-nums}
+.tb-lanes{height:124px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2.5px}
+.tb-lanes .l{flex:none;height:3px;border-radius:2px;background:rgba(130,145,255,.14);position:relative;overflow:hidden}
+.tb-lanes .l i{position:absolute;top:0;left:0;height:3px;width:28%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2));box-shadow:0 0 8px var(--acc);animation:tbgo 1.2s linear infinite}
+@keyframes tbgo{from{transform:translateX(-110%)}to{transform:translateX(380%)}}
+.tb-ctl{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.tb-ctl label{color:var(--dim);font-size:14px}
+.tb-ctl input{flex:1 1 120px;accent-color:var(--acc);min-width:100px}
+.tb-ctl button{font:500 13px var(--u);padding:5px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;transition:border-color .2s,transform .2s}.tb-ctl button:hover{border-color:var(--acc);transform:translateY(-1px)}
+.tb-note{margin:10px 0 0;color:var(--dim);font-size:12.5px;line-height:1.5}
+
+/* ===== browser section ===== */
+.bro{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.tag{display:inline-block;font-size:13px;padding:4px 12px;border-radius:20px;border:1px solid var(--acc);color:var(--acc);margin-bottom:14px}
+.bl{margin:18px 0 14px;padding:0;list-style:none;display:grid;gap:10px}.bl li{color:var(--dim);padding-left:22px;position:relative}.bl li::before{content:"◆";position:absolute;left:0;color:var(--acc);font-size:12px;top:3px}.bl b{color:var(--text)}
+.bwin{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;box-shadow:0 30px 80px -30px color-mix(in srgb,var(--acc) 40%,transparent)}
+.btabs{display:flex;gap:6px;padding:8px 10px 0;background:rgba(0,0,0,.25);font-size:12px;color:var(--dim)}.btabs span{padding:7px 14px;border-radius:8px 8px 0 0}.btabs .on{background:var(--panel);color:var(--text)}
+.bbar{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
+.burl{flex:1;font-size:12px;padding:6px 12px;border-radius:14px;background:rgba(0,0,0,.28);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bblk{font-size:12px;padding:4px 10px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);white-space:nowrap}.bblk b{font-variant-numeric:tabular-nums}
+.bpage{padding:16px;display:flex;flex-direction:column;gap:10px}
+.bln{height:9px;border-radius:5px;background:rgba(130,145,255,.16)}.w1{width:70%}.w2{width:92%}.w3{width:55%}
+.bad{height:62px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--hot) 70%,transparent);background:repeating-linear-gradient(135deg,rgba(255,63,164,.12) 0 8px,transparent 8px 16px);display:grid;place-items:center;transition:opacity .6s .2s,height .6s .2s,margin .6s .2s,border-width .6s .2s}.bad em{font-style:normal;font-size:12px;color:var(--hot)}.bad.s{height:34px}
+.js .bwin.go .bad{opacity:0;height:0;margin:-10px 0 0;border-width:0;overflow:hidden}
+.bfound{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);font-size:13px}.bfound b{padding:6px 12px;border-radius:8px;background:linear-gradient(100deg,var(--acc),var(--acc2));color:#04101a;font-size:12.5px}
+
+/* ===== responsive & reduced motion ===== */
+@media(max-width:900px){
+  .hero,.dl,.shots,.bro{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr}
+  .grid,.stats{grid-template-columns:1fr 1fr}
+  
+}
+@media(max-width:560px){
+  .tb-main{grid-template-columns:1fr}
+  .tb-gauge{max-width:220px;margin:0 auto}
+}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .dl{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cells i,.btn,.shot img,.sw,#tbNd,.tb-arc,.bad{transition:none}
+  .pulse .p2{animation:none;stroke-dasharray:none;opacity:.5;filter:none}
+  .mt{animation:none;width:auto;flex-wrap:wrap;white-space:normal;font-size:18px;padding:0 24px}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .tb-lanes .l i{animation:none;left:40%}
+}
+/* ===== phase 1: aurora, spotlight, tilt, menu, bold stats band ===== */
+body{background:var(--bg)}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.5;will-change:transform;transition:background 1.2s}
+.aurora i:nth-child(1){left:-20vmax;top:-26vmax;background:radial-gradient(circle,color-mix(in srgb,var(--acc2) 34%,transparent),transparent 62%);animation:au1 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){right:-24vmax;top:6vmax;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 26%,transparent),transparent 62%);animation:au2 32s ease-in-out infinite alternate}
+.aurora i:nth-child(3){left:18vmax;bottom:-40vmax;background:radial-gradient(circle,color-mix(in srgb,var(--hot) 16%,transparent),transparent 62%);animation:au3 38s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(14vmax,10vmax) scale(1.12)}}@keyframes au2{to{transform:translate(-12vmax,12vmax) scale(.9)}}@keyframes au3{to{transform:translate(10vmax,-10vmax) scale(1.15)}}
+.hero::before{content:"";position:absolute;inset:-40px -20px;z-index:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--acc) 15%,transparent),transparent 70%);opacity:var(--sp,0);transition:opacity .4s}
+.shot{transition:transform .25s ease-out,box-shadow .4s;transform:perspective(1000px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.js h1 .w{display:inline-block;opacity:0;transform:translateY(.55em);animation:wup .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*90ms + 120ms)}
+@keyframes wup{to{opacity:1;transform:none}}
+.btn.main{transition:transform .2s,box-shadow .3s,border-color .2s}
+.burger{display:none;width:46px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--text);transition:transform .3s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.stats{margin-top:56px;padding:44px 0;position:relative;isolation:isolate}
+.stats::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:linear-gradient(110deg,var(--acc),var(--acc2));transition:background .8s}
+.stats b{background:none;-webkit-background-clip:initial;background-clip:initial;color:#04101a}.stats span{color:rgba(4,16,26,.78);font-weight:500}
+@media(max-width:900px){
+  header.top{position:relative}
+  .burger{display:flex}
+  header nav{position:absolute;right:0;top:64px;z-index:30;display:none;flex-direction:column;min-width:210px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel-solid,#0b0e24);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  header nav.open{display:flex}
+  nav a:not(.keep){display:block}nav a{margin:0;padding:12px 14px;border-radius:10px}nav a:hover{background:rgba(255,255,255,.06)}
+  .sw{width:44px;height:36px}.tb-ctl button{min-height:38px;padding:7px 14px}.mood .btn{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.aurora i{animation:none}.js h1 .w{animation:none;opacity:1;transform:none}.shot{transition:none;transform:none}}
+.tb-eff{white-space:nowrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HyperGet","alternateName":"HyperGet download manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Free download manager for Windows with multi-connection downloads, resume, torrents and video downloads.","url":"https://dx-ninja.github.io/HyperGet/","downloadUrl":"https://github.com/DX-NINJA/HyperGet/releases/latest","image":"https://dx-ninja.github.io/HyperGet/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DX-NINJA","url":"https://github.com/DX-NINJA"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HyperGet","alternateName":"HyperGet download manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Free download manager for Windows with multi-connection downloads, resume, torrents and video downloads.","url":"https://dx-ninja.github.io/HyperGet/","downloadUrl":"https://github.com/DX-NINJA/HyperGet/releases","image":"https://dx-ninja.github.io/HyperGet/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DX-NINJA","url":"https://github.com/DX-NINJA"}}</script>
 </head>
 <body>
 <div class="wrap">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top">
   <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet</a>
-  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#try">Try it</a><a href="#faq">FAQ</a><a class="keep" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">GitHub</a></nav>
+  <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="nav"><a href="#how">How it works</a><a href="#features">Features</a><a href="#try">Try it</a><a href="#faq">FAQ</a><a class="keep" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">GitHub</a></nav>
 </header>
 
 <main>
 <div class="hero">
-  <svg class="pulse" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path class="p1" d="M0 100H300l20-4 14-62 26 130 22-84 14 20H640l16-6 12-40 18 80 12-34H1200"/><path class="p2" d="M0 100H300l20-4 14-62 26 130 22-84 14 20H640l16-6 12-40 18 80 12-34H1200"/></svg>
   <div>
     <h1>Download faster. <em>Never start over.</em></h1>
     <p class="lead">HyperGet splits every file across up to 32 connections, rides out dropped Wi‑Fi, and picks up exactly where it stopped. Free for Windows.</p>
     <div class="cta">
-      <a class="btn main" id="dlBtn" href="https://github.com/DX-NINJA/HyperGet/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+      <a class="btn main" id="dlBtn" href="https://github.com/DX-NINJA/HyperGet/releases"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
       <a class="btn" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">View on GitHub</a>
     </div>
     <p class="meta" id="dlMeta">Windows 10 and 11, 64‑bit. No ads, no account, no tracking.</p>
     <div class="mood" role="group" aria-label="Colour theme"><span>Pick a mood</span><button class="sw" type="button" data-a="cyan" aria-label="Cyan" aria-pressed="true" style="background:linear-gradient(135deg,#21e8ff,#7c5cff)"></button><button class="sw" type="button" data-a="plasma" aria-label="Plasma" aria-pressed="false" style="background:linear-gradient(135deg,#ff3fa4,#ffb938)"></button><button class="sw" type="button" data-a="lime" aria-label="Lime" aria-pressed="false" style="background:linear-gradient(135deg,#a6ff4d,#21e8ff)"></button><button class="btn" type="button" id="remix">Remix it</button></div>
-    <div class="live" aria-hidden="true"><div class="row"><span>A file arriving in 48 pieces</span><b id="demoSpeed">0 MB/s</b></div><div class="cells" id="cells"></div></div>
+    <div class="live turbo" id="turbo">
+      <div class="tb-tabs" role="tablist" aria-label="Workload mode">
+        <button class="tb-tab" type="button" role="tab" id="tabFile" aria-selected="true" data-mode="file">File</button>
+        <button class="tb-tab" type="button" role="tab" id="tabTorrent" aria-selected="false" data-mode="torrent">Torrent</button>
+        <button class="tb-tab" type="button" role="tab" id="tabVideo" aria-selected="false" data-mode="video">Video</button>
+      </div>
+      <div class="tb-main">
+        <div class="tb-gauge">
+          <svg viewBox="0 0 220 128" aria-hidden="true" focusable="false"><path d="M20 108A90 90 0 0 1 200 108" class="tb-trk"/><path id="tbArc" d="M20 108A90 90 0 0 1 200 108" class="tb-arc" stroke-dasharray="283" stroke-dashoffset="283"/><g id="tbTicks"></g><g id="tbNd"><line x1="110" y1="108" x2="110" y2="34"/></g><circle cx="110" cy="108" r="7" class="tb-hub"/></svg>
+          <div class="tb-num"><b id="tbNum">0</b><span>MB/s</span></div>
+        </div>
+        <div class="tb-side"><div class="tb-top"><span><span id="tbKind">One file</span>, <b id="tbN">1</b> <span id="tbW">connection</span></span><span class="tb-eff" id="tbEff">baseline</span></div><div class="tb-lanes" id="tbLanes" aria-hidden="true"></div></div>
+      </div>
+      <div class="tb-ctl"><label for="tbR">Connections</label><input type="range" id="tbR" min="1" max="32" step="1" value="1"><button type="button" data-v="1">1</button><button type="button" data-v="8">8</button><button type="button" data-v="32">32 turbo</button></div>
+      <div class="tb-presets" aria-label="Network presets">
+        <button class="tb-preset" type="button" data-p="6">Slow Wi-Fi (6)</button>
+        <button class="tb-preset" type="button" data-p="16">Balanced (16)</button>
+        <button class="tb-preset" type="button" data-p="32">Fiber Turbo (32)</button>
+      </div>
+      <p class="tb-note" id="tbNote">Drag it and watch. An illustration of the idea, not a measured speed: real speed depends on your connection and the server.</p>
+    </div>
   </div>
   <div class="shot"><img src="assets/app-main.webp" width="1200" height="780" alt="HyperGet window showing a live speed gauge, a throughput graph and downloads with segment progress bars"></div>
 </div>
 
+<div class="pdiv" aria-hidden="true"><svg class="pulse" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path class="p1" d="M0 100H300l20-4 14-62 26 130 22-84 14 20H640l16-6 12-40 18 80 12-34H1200"/><path class="p2" d="M0 100H300l20-4 14-62 26 130 22-84 14 20H640l16-6 12-40 18 80 12-34H1200"/></svg></div>
 <div class="marq" aria-hidden="true"><div class="mt" id="mt"><span>32 connections</span><i>◆</i><span>Resume anywhere</span><i>◆</i><span>Torrents and magnets</span><i>◆</i><span>YouTube and playlists</span><i>◆</i><span>Queue and priority</span><i>◆</i><span>Speed limits</span><i>◆</i><span>Schedule</span><i>◆</i><span>Checksum check</span><i>◆</i><span>Light and dark</span><i>◆</i><span>Built-in updates</span><i>◆</i></div></div>
 <div class="stats">
   <div><b data-n="32">32</b><span>connections per file</span></div>
@@ -166,7 +306,12 @@ section.band{position:relative;isolation:isolate}section.band::before{content:""
   <h2>Break it. Watch it recover.</h2>
   <p class="sub">A small simulation of what HyperGet does with a real file. Pause it, or pull the plug on the Wi‑Fi, and see where it carries on from.</p>
   <div class="sim" id="sim">
-    <div class="r"><span>ubuntu-24.04-desktop-amd64.iso</span><b id="sPct">0%</b></div>
+    <div class="sim-tabs" role="tablist" aria-label="Simulation file type">
+      <button class="sim-tab" type="button" role="tab" aria-selected="true" data-sc="iso">ISO File</button>
+      <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sc="torrent">Torrent Swarm</button>
+      <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sc="video">4K Video</button>
+    </div>
+    <div class="r"><span id="sFile">ubuntu-24.04-desktop-amd64.iso</span><b id="sPct">0%</b></div>
     <div class="cells" id="sCells" aria-hidden="true"></div>
     <div class="r"><span class="st" id="sState" aria-live="polite">Ready</span><span id="sSpd">0 MB/s</span></div>
     <div class="cta"><button class="btn main" type="button" id="sGo">Start</button><button class="btn" type="button" id="sPause">Pause</button><button class="btn" type="button" id="sDrop">Drop the Wi‑Fi</button><button class="btn" type="button" id="sReset">Start over</button></div>
@@ -186,20 +331,27 @@ section.band{position:relative;isolation:isolate}section.band::before{content:""
 <section id="download" class="band">
   <div class="dl">
     <div>
+      <span class="rel-badge" id="relBadge">Latest Windows 64-bit build</span>
       <h2>Get HyperGet</h2>
       <p class="sub" style="margin-bottom:22px">Free. About 80 MB. Installs for your user account, no admin rights needed.</p>
-      <a class="btn main" id="dlBtn2" href="https://github.com/DX-NINJA/HyperGet/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+      <div class="dl-actions">
+        <a class="btn main" id="dlBtn2" href="https://github.com/DX-NINJA/HyperGet/releases"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+        <button class="btn" type="button" id="copyDlUrl">Copy link</button>
+      </div>
       <p class="meta" id="dlMeta2"></p>
+      <p class="rel-file" id="relFile">Installer: <code>HyperGet-Setup-*.exe</code></p>
     </div>
     <div>
       <ol><li>Download the installer and run it.</li><li>If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>.</li><li>Open HyperGet and paste a link.</li></ol>
-      <div class="note"><b>Why the warning?</b> HyperGet isn’t code‑signed yet, because certificates cost money, so Windows calls the publisher “unknown”. You can check your download against the SHA‑256 on the release page: run <code>Get-FileHash .\HyperGet-Setup-*.exe</code> in PowerShell and compare.</div>
+      <div class="note"><b>Why the warning?</b> HyperGet isn’t code‑signed yet, because certificates cost money, so Windows calls the publisher “unknown”. You can check your download against the SHA‑256 on the release page: run <span class="cmd-row"><code id="hashCmd">Get-FileHash .\HyperGet-Setup-*.exe</code><button type="button" class="copy-btn" id="copyHash" aria-label="Copy PowerShell command">Copy</button></span> in PowerShell and compare.</div>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <h2>Questions</h2>
+  <input type="search" class="faq-search" id="faqSearch" placeholder="Filter questions (e.g. YouTube, torrents, updates)..." aria-label="Filter questions">
+  <p class="faq-empty" id="faqEmpty">No matching questions found.</p>
   <details><summary>Is it really free?</summary><p>Yes. There are no ads, no account and no tracking, and there is nothing to unlock.</p></details>
   <details><summary>Can every download be resumed?</summary><p>Only if the server allows it. Most do. When one doesn’t, HyperGet tells you while it downloads, and warns you before you pause.</p></details>
   <details><summary>Does it do torrents or YouTube?</summary><p>Yes to both. For torrents, paste a magnet link or open a .torrent file; they run on the open‑source aria2 engine, and Windows may ask to let it through the firewall. For YouTube and many other video sites, paste the link and pick a quality. The first time, HyperGet asks to download its video tools (about 110 MB, checked against published checksums) and then keeps them up to date. Sites change often, so a video that works today can break until the tool updates. Please only download things you have the right to: YouTube’s terms do not allow downloading videos unless you own them or have permission.</p></details>
@@ -212,6 +364,13 @@ section.band{position:relative;isolation:isolate}section.band::before{content:""
   <span><a href="https://github.com/DX-NINJA/HyperGet/releases" rel="noopener">All releases</a> · <a href="https://github.com/DX-NINJA/HyperGet/issues" rel="noopener">Report a problem</a> · <a href="https://github.com/DX-NINJA" rel="noopener">github.com/DX-NINJA</a></span>
 </footer>
 </div>
+<button type="button" class="to-top" id="toTop" aria-label="Scroll back to top">↑ Top</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lb-box">
+    <div class="lb-top"><span id="lbCap">Screenshot preview</span><div class="lb-nav"><button type="button" id="lbPrev" aria-label="Previous screenshot">‹</button><button type="button" id="lbNext" aria-label="Next screenshot">›</button><button type="button" class="lb-close" id="lbClose">Close (Esc)</button></div></div>
+    <img id="lbImg" src="" alt="">
+  </div>
+</div>
 
 <script>
 (function () {
@@ -219,22 +378,54 @@ section.band{position:relative;isolation:isolate}section.band::before{content:""
   fetch('https://api.github.com/repos/DX-NINJA/HyperGet/releases/latest').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rel) {
     var a = (rel.assets || []).filter(function (x) { return /^HyperGet-Setup-.+\.exe$/i.test(x.name); })[0];
     if (!a) return;
-    var text = 'Version ' + String(rel.tag_name).replace(/^v/, '') + ', ' + Math.round(a.size / 1048576) + ' MB';
+    var ver = String(rel.tag_name).replace(/^v/, '');
+    var text = 'Version ' + ver + ', ' + Math.round(a.size / 1048576) + ' MB';
     ['dlBtn', 'dlBtn2'].forEach(function (id) { document.getElementById(id).href = a.browser_download_url; });
     document.getElementById('dlMeta').textContent = text + '. Windows 10 and 11, 64‑bit. No ads, no account, no tracking.';
     document.getElementById('dlMeta2').textContent = text;
+    var badge = document.getElementById('relBadge');
+    if (badge) badge.textContent = 'Latest release: v' + ver;
+    var rFile = document.getElementById('relFile');
+    if (rFile) rFile.innerHTML = 'Installer: <code>' + a.name + '</code>';
   }).catch(function () {});
 
-  // Decorative demo strip.
-  var box = document.getElementById('cells'), speed = document.getElementById('demoSpeed'), cells = [], i;
-  for (i = 0; i < 48; i++) { var c = document.createElement('i'); box.appendChild(c); cells.push(c); }
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, filled = 0, order = cells.map(function (_, k) { return k; }).sort(function () { return Math.random() - 0.5; });
-  if (reduce) { cells.forEach(function (c, k) { if (k < 34) c.className = 'on'; }); speed.textContent = '42.7 MB/s'; return; }
-  setInterval(function () {
-    if (filled >= 48) { filled = 0; cells.forEach(function (c) { c.className = ''; }); order.sort(function () { return Math.random() - 0.5; }); }
-    for (var n = 0; n < 2 && filled < 48; n++) cells[order[filled++]].className = 'on';
-    speed.textContent = (28 + Math.random() * 22).toFixed(1) + ' MB/s';
-  }, 420);
+  var topBtn = document.getElementById('toTop');
+  if (topBtn) {
+    window.addEventListener('scroll', function () {
+      topBtn.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    topBtn.onclick = function () { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  }
+
+  function bindCopy(btn, getText, label) {
+    if (!btn) return;
+    btn.onclick = function () {
+      var val = getText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = label; }, 1800);
+        }).catch(function () {});
+      }
+    };
+  }
+  bindCopy(document.getElementById('copyHash'), function () { return document.getElementById('hashCmd').textContent; }, 'Copy');
+  bindCopy(document.getElementById('copyDlUrl'), function () { return document.getElementById('dlBtn2').href; }, 'Copy link');
+
+  // FAQ instant filter
+  var faqInput = document.getElementById('faqSearch'), faqEmpty = document.getElementById('faqEmpty');
+  if (faqInput) {
+    var faqItems = [].slice.call(document.querySelectorAll('#faq details'));
+    faqInput.addEventListener('input', function () {
+      var q = faqInput.value.trim().toLowerCase(), shown = 0;
+      faqItems.forEach(function (d) {
+        var match = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+        d.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (faqEmpty) faqEmpty.style.display = shown === 0 ? 'block' : 'none';
+    });
+  }
 })();
 </script>
 <script>
@@ -268,25 +459,45 @@ section.band{position:relative;isolation:isolate}section.band::before{content:""
     }); }, { threshold: 0.6 });
     [].forEach.call(document.querySelectorAll('.stats b'), function (b) { b.textContent = '0'; cio.observe(b); });
   }
-  // the "break it" simulation
+  // the "break it" simulation with scenario tabs
+  var scenarios = {
+    iso: { name: 'ubuntu-24.04-desktop-amd64.iso', minSpd: 30, spread: 18, doneMsg: 'Done. SHA-256 verified.' },
+    torrent: { name: 'linux-distros-pack.torrent (24 peers)', minSpd: 18, spread: 16, doneMsg: 'Done. Piece hashes verified.' },
+    video: { name: 'showreel-4k-60fps.mp4 (video + audio)', minSpd: 24, spread: 20, doneMsg: 'Done. Streams muxed cleanly.' }
+  };
+  var curSc = 'iso';
   var box = $('#sCells'), cells = [], k, order = [], done = 0, mode = 'ready', timer = 0, sim = $('#sim');
   for (k = 0; k < 48; k++) { var c = document.createElement('i'); box.appendChild(c); cells.push(c); order.push(k); }
-  var st = $('#sState'), pct = $('#sPct'), spd = $('#sSpd'), go = $('#sGo'), pa = $('#sPause'), dr = $('#sDrop'), rs = $('#sReset');
-  function shuffle() { order.sort(function () { return Math.random() - 0.5; }); }
+  var st = $('#sState'), pct = $('#sPct'), spd = $('#sSpd'), sFile = $('#sFile'), go = $('#sGo'), pa = $('#sPause'), dr = $('#sDrop'), rs = $('#sReset');
+  function shuffle() {
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+  }
   function ui(text, sp) {
+    sFile.textContent = scenarios[curSc].name;
     st.textContent = text; spd.textContent = sp; pct.textContent = Math.round(done / 48 * 100) + '%';
     go.disabled = mode === 'run' || mode === 'off' || mode === 'done'; pa.disabled = mode !== 'run'; dr.disabled = mode !== 'run';
     go.textContent = done && mode !== 'done' ? 'Resume' : 'Start'; sim.classList.toggle('off', mode === 'off');
   }
   function stop() { clearInterval(timer); timer = 0; }
   function run() {
-    mode = 'run'; stop(); ui('Downloading', '38.4 MB/s');
+    var sc = scenarios[curSc];
+    mode = 'run'; stop(); ui('Downloading', (sc.minSpd + 8.4).toFixed(1) + ' MB/s');
     timer = setInterval(function () {
       for (var n = 0; n < 1 + (Math.random() < 0.5); n++) if (done < 48) cells[order[done++]].className = 'on';
-      if (done >= 48) { stop(); mode = 'done'; ui('Done. Checksum verified.', '0 MB/s'); return; }
-      ui('Downloading', (30 + Math.random() * 18).toFixed(1) + ' MB/s');
+      if (done >= 48) { stop(); mode = 'done'; ui(sc.doneMsg, '0 MB/s'); return; }
+      ui('Downloading', (sc.minSpd + Math.random() * sc.spread).toFixed(1) + ' MB/s');
     }, 150);
   }
+  [].forEach.call(document.querySelectorAll('.sim-tab'), function (tab) {
+    tab.onclick = function () {
+      [].forEach.call(document.querySelectorAll('.sim-tab'), function (x) { x.setAttribute('aria-selected', String(x === tab)); });
+      curSc = tab.dataset.sc;
+      stop(); done = 0; cells.forEach(function (c) { c.className = ''; }); shuffle(); mode = 'ready'; ui('Ready', '0 MB/s');
+    };
+  });
   go.onclick = run;
   pa.onclick = function () { stop(); mode = 'paused'; ui('Paused at ' + Math.round(done / 48 * 100) + '%. Nothing is lost.', '0 MB/s'); };
   dr.onclick = function () {
@@ -296,6 +507,130 @@ section.band{position:relative;isolation:isolate}section.band::before{content:""
   rs.onclick = function () { stop(); done = 0; cells.forEach(function (c) { c.className = ''; }); shuffle(); mode = 'ready'; ui('Ready', '0 MB/s'); };
   shuffle(); ui('Ready', '0 MB/s');
   if (!reduce && io) { var sio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sio.disconnect(); if (mode === 'ready') run(); } }, { threshold: 0.6 }); sio.observe(sim); }
+
+  // screenshot lightbox modal with gallery navigation
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbClose = $('#lbClose'), lbPrev = $('#lbPrev'), lbNext = $('#lbNext');
+  var shotImgs = [].slice.call(document.querySelectorAll('.shot img')), curShot = 0;
+  function showShot(idx) {
+    if (!shotImgs.length) return;
+    curShot = (idx + shotImgs.length) % shotImgs.length;
+    var img = shotImgs[curShot];
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = (img.alt || 'HyperGet screenshot') + ' (' + (curShot + 1) + '/' + shotImgs.length + ')';
+  }
+  if (lb && lbImg && lbCap && lbClose) {
+    shotImgs.forEach(function (img, i) {
+      img.parentElement.addEventListener('click', function () {
+        showShot(i);
+        lb.classList.add('open');
+      });
+    });
+    function closeLb() { lb.classList.remove('open'); }
+    lbClose.onclick = closeLb;
+    if (lbPrev) lbPrev.onclick = function () { showShot(curShot - 1); };
+    if (lbNext) lbNext.onclick = function () { showShot(curShot + 1); };
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showShot(curShot - 1);
+      else if (e.key === 'ArrowRight') showShot(curShot + 1);
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, i, t = '';
+  for (i = 0; i <= 10; i++) { var a = Math.PI * (1 - i / 10), r1 = i % 5 === 0 ? 66 : 72; t += '<line class="' + (i % 5 === 0 ? 'm' : '') + '" x1="' + (110 + r1 * Math.cos(a)).toFixed(1) + '" y1="' + (108 - r1 * Math.sin(a)).toFixed(1) + '" x2="' + (110 + 79 * Math.cos(a)).toFixed(1) + '" y2="' + (108 - 79 * Math.sin(a)).toFixed(1) + '"/>'; }
+  $('tbTicks').innerHTML = t;
+  var dur = []; for (i = 0; i < 32; i++) dur.push(0.7 + Math.random() * 0.9);
+  var modes = {
+    file: { kind: 'One file', unit: 'connection', units: 'connections', k: 11, cap: 100, note: 'Drag it and watch. An illustration of the idea, not a measured speed: real speed depends on your connection and the server.' },
+    torrent: { kind: 'Swarm peers', unit: 'peer', units: 'peers', k: 13, cap: 88, note: 'Magnet and .torrent via aria2: more active peers and balanced chunks lift throughput.' },
+    video: { kind: 'Stream chunks', unit: 'stream', units: 'streams', k: 9, cap: 94, note: 'Video & audio streams fetched in parallel before muxing to your chosen quality.' }
+  };
+  var curMode = 'file', curN = 1, shownKey = '', lanes = $('tbLanes'), rng = $('tbR');
+  function speed(n, m) { return m.cap * (1 - Math.exp(-n / m.k)); }
+  function render(n) {
+    curN = n;
+    var m = modes[curMode], sp = speed(n, m), base = speed(1, m), boost = Math.max(0, Math.round(((sp - base) / base) * 100));
+    var key = curMode + ':' + n;
+    if (key !== shownKey) {
+      var h = ''; for (i = 0; i < n; i++) h += '<div class="l"><i style="animation-duration:' + (dur[i] * (1.7 - sp / 100)).toFixed(2) + 's;animation-delay:-' + (i * 0.13).toFixed(2) + 's"></i></div>';
+      lanes.innerHTML = h; shownKey = key;
+    }
+    $('tbKind').textContent = m.kind;
+    $('tbN').textContent = n;
+    $('tbW').textContent = n === 1 ? m.unit : m.units;
+    $('tbEff').textContent = boost > 0 ? ('≈' + (sp / base).toFixed(1).replace(/\.0$/, '') + '× vs 1') : 'baseline'; $('tbEff').title = 'Demo estimate, not a measured speed';
+    $('tbNum').textContent = Math.round(sp);
+    $('tbNd').style.transform = 'rotate(' + Math.round(-90 + sp / 100 * 180) + 'deg)';
+    $('tbArc').style.strokeDashoffset = Math.round(283 * (1 - sp / 100));
+    $('tbNote').textContent = m.note;
+    rng.value = n;
+  }
+  var ramp = 0;
+  function stopRamp() { if (ramp) { clearInterval(ramp); ramp = 0; } }
+  [].forEach.call(document.querySelectorAll('.tb-tab'), function (tb) {
+    tb.onclick = function () {
+      stopRamp();
+      curMode = tb.dataset.mode;
+      [].forEach.call(document.querySelectorAll('.tb-tab'), function (x) { x.setAttribute('aria-selected', String(x === tb)); });
+      render(curN);
+    };
+  });
+  rng.addEventListener('input', function () { stopRamp(); render(+rng.value); });
+  function syncPresets(n) {
+    [].forEach.call(document.querySelectorAll('.tb-preset'), function (p) {
+      p.classList.toggle('on', +p.dataset.p === n);
+    });
+  }
+  var origRender = render;
+  render = function (n) { origRender(n); syncPresets(n); };
+  [].forEach.call(document.querySelectorAll('.tb-ctl button'), function (b) { b.onclick = function () { stopRamp(); render(+b.dataset.v); }; });
+  [].forEach.call(document.querySelectorAll('.tb-preset'), function (p) { p.onclick = function () { stopRamp(); render(+p.dataset.p); }; });
+  if (reduce) { render(32); return; }
+  render(1); var n = 1;
+  setTimeout(function () { ramp = setInterval(function () { n++; render(n); if (n >= 32) stopRamp(); }, 85); }, 700);
+})();
+</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
+  // menu on small screens
+  var bu = document.getElementById('burger'), nv = document.getElementById('nav');
+  function menu(o) { nv.classList.toggle('open', o); bu.setAttribute('aria-expanded', String(o)); }
+  bu.onclick = function () { menu(!nv.classList.contains('open')); };
+  nv.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('header.top')) menu(false); });
+  if (reduce) return;
+  // headline: word by word
+  var h = document.querySelector('h1'), k = 0;
+  [].slice.call(h.childNodes).forEach(function (n) {
+    if (n.nodeType === 3) { var f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(function (t) { if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; } var sp = document.createElement('span'); sp.className = 'w'; sp.style.setProperty('--i', k++); sp.textContent = t; f.appendChild(sp); }); h.replaceChild(f, n); }
+    else if (n.nodeType === 1) { n.classList.add('w'); n.style.setProperty('--i', k++); }
+  });
+  if (!fine) return;
+  // spotlight and tilt follow the pointer over the hero
+  var hero = document.querySelector('.hero'), shot = document.querySelector('.hero .shot'), raf = 0;
+  hero.addEventListener('pointermove', function (e) {
+    if (raf) return; raf = requestAnimationFrame(function () {
+      raf = 0; var r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.style.setProperty('--mx', x + 'px'); hero.style.setProperty('--my', y + 'px'); hero.style.setProperty('--sp', 1);
+      var s = shot.getBoundingClientRect(), dx = (e.clientX - (s.left + s.width / 2)) / innerWidth, dy = (e.clientY - (s.top + s.height / 2)) / innerHeight;
+      shot.style.setProperty('--ry', (dx * 9).toFixed(2) + 'deg'); shot.style.setProperty('--rx', (-dy * 7).toFixed(2) + 'deg');
+    });
+  });
+  hero.addEventListener('pointerleave', function () { hero.style.setProperty('--sp', 0); shot.style.setProperty('--ry', '0deg'); shot.style.setProperty('--rx', '0deg'); });
+  // the main download button leans toward the pointer
+  var mb = document.querySelector('.hero .btn.main');
+  if (mb) {
+    hero.addEventListener('pointermove', function (e) { var r = mb.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy); mb.style.transform = d < 110 ? 'translate(' + (dx * 0.18).toFixed(1) + 'px,' + (dy * 0.25).toFixed(1) + 'px)' : ''; });
+    hero.addEventListener('pointerleave', function () { mb.style.transform = ''; });
+  }
 })();
 </script>
 </body>
