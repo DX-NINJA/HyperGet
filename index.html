@@ -217,7 +217,7 @@ body{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){.aurora i{animation:none}.js h1 .w{animation:none;opacity:1;transform:none}.shot{transition:none;transform:none}}
 .tb-eff{white-space:nowrap}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HyperGet","alternateName":"HyperGet download manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Free download manager for Windows with multi-connection downloads, resume, torrents and video downloads.","url":"https://dx-ninja.github.io/HyperGet/","downloadUrl":"https://github.com/DX-NINJA/HyperGet/releases","image":"https://dx-ninja.github.io/HyperGet/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DX-NINJA","url":"https://github.com/DX-NINJA"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HyperGet","alternateName":"HyperGet download manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Free download manager for Windows with multi-connection downloads, resume, torrents, video downloads and a built-in browser with AdBlock.","url":"https://dx-ninja.github.io/HyperGet/","downloadUrl":"https://github.com/DX-NINJA/HyperGet/releases","image":"https://dx-ninja.github.io/HyperGet/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DX-NINJA","url":"https://github.com/DX-NINJA"}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -225,7 +225,7 @@ body{background:var(--bg)}
 <header class="top">
   <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet</a>
   <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
-  <nav id="nav"><a href="#how">How it works</a><a href="#features">Features</a><a href="#try">Try it</a><a href="#faq">FAQ</a><a class="keep" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">GitHub</a></nav>
+  <nav id="nav"><a href="#how">How it works</a><a href="#features">Features</a><a href="#browser">Browser</a><a href="#try">Try it</a><a href="#faq">FAQ</a><a class="keep" href="https://github.com/DX-NINJA/HyperGet" rel="noopener">GitHub</a></nav>
 </header>
 
 <main>
@@ -298,7 +298,19 @@ body{background:var(--bg)}
     <div><b>Login and proxy</b><span>Sites that need a password, cookie or proxy.</span></div>
     <div><b>Light and dark</b><span>Three colour themes, a compact list and a floating speed widget.</span></div>
     <div><b>Browser extension</b><span>Send links from Chrome or Edge (included, beta).</span></div>
-    <div><b>Torrents and magnet links</b><span>Built in, with seeding and upload limits.</span></div>
+    <div><b>Torrents and magnet links</b><span>Choose which files to download, with seeding and upload limits.</span></div>
+  </div>
+</section>
+
+<section id="browser">
+  <h2>A built-in browser that blocks ads</h2>
+  <p class="sub">New in version 1.4.5. Browse to your file inside HyperGet, with AdBlock switched on.</p>
+  <div class="three">
+    <div class="card"><h3>Fewer traps</h3><p>Blocks ads, trackers and popups, and hides the empty boxes ads leave behind.</p></div>
+    <div class="card"><h3>Your rules</h3><p>Turn each kind of blocking on or off, allow a site you trust, or add your own filters.</p></div>
+    <div class="card"><h3>No surprise permissions</h3><p>Web pages in the built-in browser don’t get your camera, microphone, location or notifications.</p></div>
+    <div class="card"><h3>Sign-in popups</h3><p>Login windows open as real popups. Popups that AdBlock flags stay blocked.</p></div>
+    <div class="card"><h3>Stays current</h3><p>Filter lists can update daily. You can also set your own home page.</p></div>
   </div>
 </section>
 
@@ -354,7 +366,8 @@ body{background:var(--bg)}
   <p class="faq-empty" id="faqEmpty">No matching questions found.</p>
   <details><summary>Is it really free?</summary><p>Yes. There are no ads, no account and no tracking, and there is nothing to unlock.</p></details>
   <details><summary>Can every download be resumed?</summary><p>Only if the server allows it. Most do. When one doesn’t, HyperGet tells you while it downloads, and warns you before you pause.</p></details>
-  <details><summary>Does it do torrents or YouTube?</summary><p>Yes to both. For torrents, paste a magnet link or open a .torrent file; they run on the open‑source aria2 engine, and Windows may ask to let it through the firewall. For YouTube and many other video sites, paste the link and pick a quality. The first time, HyperGet asks to download its video tools (about 110 MB, checked against published checksums) and then keeps them up to date. Sites change often, so a video that works today can break until the tool updates. Please only download things you have the right to: YouTube’s terms do not allow downloading videos unless you own them or have permission.</p></details>
+  <details><summary>Does it do torrents or YouTube?</summary><p>Yes to both. For torrents, paste a magnet link or open a .torrent file; when a torrent holds several files, you pick the ones you want before the download starts. Torrents run on the open‑source aria2 engine, and Windows may ask to let it through the firewall. For YouTube and many other video sites, paste the link and pick a quality. The first time, HyperGet asks to download its video tools (about 110 MB, checked against published checksums) and then keeps them up to date. Sites change often, so a video that works today can break until the tool updates. Please only download things you have the right to: YouTube’s terms do not allow downloading videos unless you own them or have permission.</p></details>
+  <details><summary>Does the built-in browser block ads?</summary><p>Yes, from version 1.4.5. AdBlock blocks ads, trackers and popups. No blocker catches everything, and you can pause it for any site in Settings.</p></details>
   <details><summary>How do updates work?</summary><p>HyperGet checks this project’s GitHub releases, downloads the new installer, verifies its checksum and only then installs it. You can turn this off in Settings.</p></details>
 </section>
 </main>
