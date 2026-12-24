@@ -1,0 +1,38 @@
+
+name: Scheduled Release Publish
+
+on:
+  schedule:
+    # Both releases: 24 Dec 2026, 2:30 PM IST
+    - cron: '0 9 24 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Publish Both Draft Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Prevent the scheduled job from repeating in future years
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(date -u +%F)" != "2026-12-24" ]; then
+            echo "Not the scheduled release date. Exiting."
+            exit 0
+          fi
+
+          echo "Publishing HyperGet v1.6.7..."
+          gh release edit v1.6.7 --draft=false
+
+          echo "Publishing HyperGet v1.6.8..."
+          gh release edit v1.6.8 --draft=false
+
+          echo "Checking release status..."
+          gh release view v1.6.7
+          gh release view v1.6.8
+
+          echo "Both releases published successfully!"
