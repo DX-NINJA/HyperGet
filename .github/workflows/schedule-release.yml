@@ -1,4 +1,3 @@
-
 name: Scheduled Release Publish
 
 on:
@@ -18,6 +17,7 @@ jobs:
       - name: Publish Both Draft Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           # Prevent the scheduled job from repeating in future years
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(date -u +%F)" != "2026-12-24" ]; then
@@ -29,7 +29,7 @@ jobs:
           gh release edit v1.6.7 --draft=false
 
           echo "Publishing HyperGet v1.6.8..."
-          gh release edit v1.6.8 --draft=false
+          gh release edit v1.6.8 --draft=false --latest
 
           echo "Checking release status..."
           gh release view v1.6.7
