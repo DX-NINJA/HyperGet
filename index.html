@@ -449,7 +449,7 @@ footer a{color:var(--dim)}
   .tb-lanes .l i{animation:none;left:40%}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HyperGet","alternateName":"HyperGet download manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android","softwareVersion":"1.8.0","description":"Free download manager for Windows and Android with 32-connection downloads, resume, libtorrent engine, YouTube clip/trim with SponsorBlock, auto-extract zip, and built-in AdBlock browser.","url":"https://dx-ninja.github.io/HyperGet/","downloadUrl":"https://github.com/DX-NINJA/HyperGet/releases","image":"https://dx-ninja.github.io/HyperGet/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DX-NINJA","url":"https://github.com/DX-NINJA"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HyperGet","alternateName":"HyperGet download manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android","softwareVersion":"1.8.1","description":"Free download manager for Windows and Android with 32-connection downloads, resume, libtorrent engine, YouTube clip/trim with SponsorBlock, auto-extract zip, and built-in AdBlock browser.","url":"https://dx-ninja.github.io/HyperGet/","downloadUrl":"https://github.com/DX-NINJA/HyperGet/releases","image":"https://dx-ninja.github.io/HyperGet/assets/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"DX-NINJA","url":"https://github.com/DX-NINJA"}}</script>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -458,7 +458,7 @@ footer a{color:var(--dim)}
 <header class="site-head">
   <div class="wrap">
     <div class="top">
-      <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet <span class="brand-ver">v1.8.0</span></a>
+      <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet <span class="brand-ver">v1.8.1</span></a>
       <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
       <nav id="nav">
         <a href="#how">How it works</a>
@@ -477,12 +477,12 @@ footer a{color:var(--dim)}
 <main>
 <div class="hero">
   <div>
-    <a class="hero-pill" href="#changelog"><span class="dot"></span><span><b>v1.8.0</b> Windows 10/11 polish &amp; <b>Android v1.0.0 APK</b> →</span></a>
+    <a class="hero-pill" href="#changelog"><span class="dot"></span><span><b>v1.8.1</b> Verify Hash, Tracker Boost &amp; <b id="apkHeroVer">Android v1.1.0</b> APK →</span></a>
     <h1>Download faster. <em>Never start over.</em></h1>
     <p class="lead">Split files across up to 32 connections, run torrents on <b>libtorrent</b>, clip YouTube videos with SponsorBlock, and browse ad‑free inside HyperGet. Free for <b>Windows</b> &amp; <b>Android</b>.</p>
     <div class="cta">
       <a class="btn main" id="dlBtn" href="https://github.com/DX-NINJA/HyperGet/releases"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
-      <a class="btn" id="apkBtn" href="#download">Android APK (v1.0.0)</a>
+      <a class="btn" id="apkBtn" href="https://github.com/DX-NINJA/HyperGet/releases/download/android-v1.1.0/HyperGet-Android-1.1.0.apk">Android APK (v1.1.0)</a>
     </div>
     <p class="meta" id="dlMeta">Windows 10/11 (64‑bit) &amp; Android APK. No ads, no account, no tracking.</p>
     <div class="mood" role="group" aria-label="Colour theme">
@@ -575,30 +575,28 @@ footer a{color:var(--dim)}
   <div class="cl-head">
     <div>
       <h2>What’s New in HyperGet</h2>
-      <p class="sub" style="margin-bottom:0">Full release history straight from the app changelog—from <b>v1.8.0</b> &amp; <b>Android v1.0.0</b> back to <b>v1.0.0</b>.</p>
+      <p class="sub" style="margin-bottom:0">Full release history straight from the app changelog—from <b>v1.8.1</b> &amp; <b>Android v1.1.0</b> back to <b>v1.0.0</b>.</p>
     </div>
   </div>
 
   <div class="cl-spotlight" id="clSpotlight">
     <div class="cl-spot-top">
-      <span class="ver-badge">★ v1.8.0 Latest Changelog</span>
+      <span class="ver-badge">★ v1.8.1 Latest Changelog</span>
       <span class="ver-date">Dec 2026</span>
     </div>
-    <h3>Windows 10/11 Optimization, Stability &amp; Bug-Fix Release</h3>
+    <h3>Verify Hash Tool, Tracker Boost, Open When Done &amp; Snow Intensity</h3>
     <div class="cl-hi-grid">
       <div class="cl-hi">
-        <b>⚡ Windows 10/11 Native Polish</b>
-        <span>Remembers window size &amp; position safely across multi-monitor changes, adds Windows 11 rounded corners, crisp DPI tray icon (<code>icon.ico</code>), and Light/Dark-matched startup background.</span>
+        <b>⚡ Verify File Hash &amp; Tracker Boost</b>
+        <span>Right-click any completed download → <b>Verify hash…</b> to compare SHA-256 / MD5 / SHA-1 / SHA-512 with live MATCH/MISMATCH feedback. Inside any torrent Trackers tab, click <b>Boost</b> to add 6 fast public trackers and reannounce.</span>
       </div>
       <div class="cl-hi">
-        <b>✨ Sleep/Wake Recovery &amp; Battery Polish</b>
-        <span>Automatically re-pumps queued downloads and reannounces active torrents after Windows wakes from sleep, and lowers clipboard polling from 900ms to 1500ms for laptop battery life.</span>
+        <b>✨ Open When Done &amp; Snow Intensity</b>
+        <span>Toggle <b>Open when done</b> from the context menu on active downloads to auto-open on completion, and customize Christmas snowfall (<b>Off / Light / Normal / Heavy</b>) in Settings → General.</span>
       </div>
     </div>
     <ul class="cl-fixes">
-      <li>Fixed single-instance startup race so a second launch cannot double-init Manager, AdBlock or the bridge port.</li>
-      <li>Fixed per-site download rules (folder &amp; connections) being ignored in Browser Auto download mode.</li>
-      <li>Flushed browser session tabs and AdBlock stats cleanly before auto-update restart and cleared timers on quit.</li>
+      <li>Saved <code>snowIntensity</code> preference across restarts with instant live preview.</li>
     </ul>
   </div>
 
@@ -655,12 +653,12 @@ footer a{color:var(--dim)}
       <p class="sub" style="margin-bottom:22px">Free. Installs for your user account, no admin rights needed. Includes built-in OTA updates.</p>
       <div class="dl-actions">
         <a class="btn main" id="dlBtn2" href="https://github.com/DX-NINJA/HyperGet/releases"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
-        <a class="btn" id="apkBtn2" href="https://github.com/DX-NINJA/HyperGet/releases">Android APK</a>
+        <a class="btn" id="apkBtn2" href="https://github.com/DX-NINJA/HyperGet/releases/download/android-v1.1.0/HyperGet-Android-1.1.0.apk">Android APK (v1.1.0)</a>
         <button class="btn" type="button" id="copyDlUrl">Copy link</button>
       </div>
       <p class="meta" id="dlMeta2"></p>
       <p class="rel-file" id="relFile">Windows: <code>HyperGet-Setup-*.exe</code></p>
-      <p class="rel-file" id="apkFile">Android (Kotlin + Compose): <code>HyperGet-Android-1.0.0.apk</code> (~15 MB, SHA‑256 verified)</p>
+      <p class="rel-file" id="apkFile">Android (Kotlin + Compose): <code>HyperGet-Android-1.1.0.apk</code> (15 MB, SHA‑256 verified)</p>
     </div>
     <div>
       <ol><li>Download the installer and run it.</li><li>If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>.</li><li>Open HyperGet and paste a link, magnet, or video URL.</li></ol>
@@ -707,6 +705,17 @@ footer a{color:var(--dim)}
 <script>
 // Full changelog data synced with HyperGet-App/src/renderer/changelog.js
 var HG_CHANGELOG = [
+  { version: 'android-1.1.0', date: 'Dec 2026', tags: ['theme'], headline: 'HyperGet Android v1.1.0 (Kotlin + Jetpack Compose) — Public Release',
+    highlights: [
+      { t: 'Direct Public APK Download', d: 'Published HyperGet-Android-1.1.0.apk (15 MB) with SHA-256 checksum on the public HyperGet releases page.' }
+    ],
+    fixes: ['Updated from v1.0.0 with built-in OTA GitHub updater.'] },
+  { version: '1.8.0', date: 'Dec 2026', tags: ['torrent', 'browser', 'theme'], headline: 'Windows 10/11 Optimization, Stability & Bug-Fix Release',
+    highlights: [
+      { t: 'Windows 10/11 Native Polish', d: 'Remembers window size & position safely across multi-monitor changes, adds Windows 11 rounded corners, crisp DPI tray icon (icon.ico), and Light/Dark-matched startup background.' },
+      { t: 'Sleep/Wake Recovery & Battery Polish', d: 'Automatically re-pumps queued downloads and reannounces active torrents after Windows wakes from sleep, and lowers clipboard polling from 900ms to 1500ms.' }
+    ],
+    fixes: ['Fixed single-instance startup race so a second launch cannot double-init Manager, AdBlock or the bridge port.', 'Fixed per-site download rules (folder & connections) being ignored in Browser Auto download mode.', 'Flushed browser session tabs and AdBlock stats cleanly before auto-update restart and cleared timers on quit.'] },
   { version: 'android-1.0.0', date: 'Dec 2026', tags: ['theme'], headline: 'HyperGet Android App (Kotlin + Jetpack Compose) with OTA Updater',
     highlights: [
       { t: 'Native Android App', d: 'Brand-new Kotlin + Jetpack Compose build of HyperGet for Android with built-in OTA GitHub updater.' },
@@ -880,7 +889,13 @@ var HG_CHANGELOG = [
     var apkRel = rels.filter(function (rel) { return (rel.assets || []).some(function (x) { return /\.apk$/i.test(x.name); }); })[0];
     if (apkRel) {
       var apk = apkRel.assets.filter(function (x) { return /\.apk$/i.test(x.name); })[0];
-      ['apkBtn', 'apkBtn2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.href = apk.browser_download_url; });
+      var apkVer = String(apkRel.tag_name).replace(/^android-v?/i, '').replace(/^v/i, '');
+      ['apkBtn', 'apkBtn2'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.href = apk.browser_download_url; el.textContent = 'Android APK (v' + apkVer + ')'; }
+      });
+      var heroApk = document.getElementById('apkHeroVer');
+      if (heroApk) heroApk.textContent = 'Android v' + apkVer;
       var apkEl = document.getElementById('apkFile');
       if (apkEl) apkEl.innerHTML = 'Android: <code>' + apk.name + '</code> (' + Math.round(apk.size / 1048576) + ' MB, SHA‑256 verified)';
     }
