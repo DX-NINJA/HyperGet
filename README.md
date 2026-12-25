@@ -34,13 +34,15 @@ Splits every file across up to 32 connections, rides out dropped Wi‑Fi, and pi
 
 ## Everything you expect, none of the clutter
 
-- 🧲 **Torrents and magnet links**, run by the open‑source aria2 engine
-- 🎬 **YouTube and many other video sites**: paste a link and pick a quality
+- 🧲 **Torrents and magnet links**, powered by **libtorrent** with `.resume` persistence, full-width inline tabs (Files, Peers, Trackers, Pieces, Details, Speed), live Peers filtering, DHT persistence, and a built-in **Torrent Creator**
+- 🎬 **YouTube & Video Studio**: 16 parallel fragments via `aria2c` acceleration, **Clip / Trim**, **SponsorBlock** with per-video overrides, audio/subtitles, and playlists
+- 🌐 **Built-in Browser with AdBlock**: prioritized site-specific cosmetic rules, Universal Media Sniffer (`.m3u8`, `.mpd`, `.mp4`, `.webm`, `.mkv`) with floating Download pill, Dark/Reader Mode, and one-click cookie sync
+- 📦 **Auto-Extract `.zip` & Defender Scan**: Zip Slip protected auto-extraction and optional Windows Defender scanning
 - 🗂️ **Queue you control**: drag to reorder, give a download priority, or press *Start now*
-- 🚦 **Speed limits and scheduling** when you don't want to hog the line
-- 🎨 **Three colour themes** (cyan, plasma, lime) plus light and dark
+- 🚦 **Speed limits & 24h Schedule**: visual 24-hour schedule bar (supports overnight windows) plus live **System Tray speed tooltip**
+- 🎨 **Four colour themes** (Christmas with Santa cap & snowfall, Cyan, Plasma, Lime) plus crisp Light mode contrast
 - ⌨️ **Keyboard and screen‑reader friendly**, and it adapts to small windows and 125% / 150% Windows scaling
-- 🔄 **Updates itself**: it checks this project's releases, verifies the checksum, and only then installs
+- 🔄 **Updates itself**: checks GitHub releases, verifies the SHA‑256 checksum, and only then installs
 - 🙅 **No ads, no account, no tracking**, and nothing to unlock
 
 <div align="center">
@@ -94,7 +96,7 @@ Only if the server allows it, and most do. When one doesn't, HyperGet tells you 
 
 <br>
 
-Yes to both. For torrents, paste a magnet link or open a `.torrent` file. Windows may ask to let the torrent engine through the firewall. For video, paste the link and pick a quality. The first time, HyperGet asks to download its video tools (about 110 MB, checked against published checksums) and then keeps them up to date.
+Yes to both. For torrents, paste a magnet link or open a `.torrent` file — torrents run on **libtorrent** (with `.resume` persistence, DHT state, inline tabs, and a built-in Torrent Creator). Windows may ask to let it through the firewall. For video, paste the link and pick a quality. HyperGet uses `yt-dlp` accelerated with `aria2c` (16 parallel fragments) and `ffmpeg` for Clip/Trim and SponsorBlock. The first time, HyperGet asks to download its video tools (about 110 MB, checked against published checksums) and then keeps them up to date.
 
 Sites change often, so a video that works today can break until the tool updates. Please only download things you have the right to: YouTube's terms don't allow downloading videos unless you own them or have permission.
 
