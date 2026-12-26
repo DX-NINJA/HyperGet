@@ -248,8 +248,9 @@ section.band::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left
 .cl-spotlight h3{font:700 clamp(21px,2.4vw,26px)/1.2 var(--d);margin:0 0 16px}
 .cl-hi-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 .cl-hi{padding:16px;border-radius:14px;background:rgba(4,6,20,.45);border:1px solid rgba(130,148,255,.18)}
-.cl-hi b{display:block;font:600 15.5px var(--d);margin-bottom:4px;color:var(--acc)}
+.cl-hi > b{display:block;font:600 15.5px var(--d);margin-bottom:4px;color:var(--acc)}
 .cl-hi span{color:var(--dim);font-size:14px;line-height:1.5;display:block}
+.cl-hi span b{color:var(--text);font-weight:600}
 .cl-fixes{margin:0;padding-left:18px;color:var(--dim);font-size:14px;display:grid;gap:4px}
 
 .cl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -458,7 +459,7 @@ footer a{color:var(--dim)}
 <header class="site-head">
   <div class="wrap">
     <div class="top">
-      <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet <span class="brand-ver">v1.8.3</span></a>
+      <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">HyperGet <span class="brand-ver" id="navVer">v1.8.3</span></a>
       <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
       <nav id="nav">
         <a href="#how">How it works</a>
@@ -477,7 +478,7 @@ footer a{color:var(--dim)}
 <main>
 <div class="hero">
   <div>
-    <a class="hero-pill" href="#changelog"><span class="dot"></span><span><b>v1.8.3</b> Torrent cancel fix, security hardening &amp; <b id="apkHeroVer">Android v1.2.0</b> APK →</span></a>
+    <a class="hero-pill" href="#changelog"><span class="dot"></span><span><b id="winHeroVer">v1.8.3</b> Torrent cancel fix, security hardening &amp; <b id="apkHeroVer">Android v1.2.0</b> APK →</span></a>
     <h1>Download faster. <em>Never start over.</em></h1>
     <p class="lead">Split files across up to 32 connections, run torrents on <b>libtorrent</b>, clip YouTube videos with SponsorBlock, and browse ad‑free inside HyperGet. Free for <b>Windows</b> &amp; <b>Android</b>.</p>
     <div class="cta">
@@ -575,7 +576,7 @@ footer a{color:var(--dim)}
   <div class="cl-head">
     <div>
       <h2>What’s New in HyperGet</h2>
-      <p class="sub" style="margin-bottom:0">Full release history straight from the app changelog—from <b>v1.8.3</b> &amp; <b>Android v1.2.0</b> back to <b>v1.0.0</b>.</p>
+      <p class="sub" id="clSub" style="margin-bottom:0">Full release history straight from the app changelog—from <b>v1.8.3</b> &amp; <b>Android v1.2.0</b> back to <b>v1.0.0</b>.</p>
     </div>
   </div>
 
@@ -888,46 +889,102 @@ var HG_CHANGELOG = [
     snow.appendChild(sf);
   }
 
-  // Live download buttons: fetches newest published Windows EXE and Android APK from GitHub Releases
+  // Live download buttons + auto-updating changelog from newest published GitHub Releases
   function parseSemver(tag) {
     var m = String(tag || '').match(/(\d+)\.(\d+)\.(\d+)/);
     return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
   }
-  function cmpSemverDesc(a, b) {
-    var va = parseSemver(a.tag_name), vb = parseSemver(b.tag_name);
-    for (var i = 0; i < 3; i++) if (vb[i] !== va[i]) return vb[i] - va[i];
-    return String(b.published_at || '').localeCompare(String(a.published_at || ''));
+  function cmpSemverArr(a, b) {
+    for (var i = 0; i < 3; i++) if (b[i] !== a[i]) return b[i] - a[i];
+    return 0;
   }
-  fetch('https://api.github.com/repos/DX-NINJA/HyperGet/releases?per_page=30', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rels) {
-    if (!Array.isArray(rels)) return;
-    var pub = rels.filter(function (rel) { return !rel.draft && !rel.prerelease; });
-    var winRel = pub.filter(function (rel) { return (rel.assets || []).some(function (x) { return /^HyperGet-Setup-.+\.exe$/i.test(x.name); }); }).sort(cmpSemverDesc)[0];
-    if (winRel) {
-      var a = winRel.assets.filter(function (x) { return /^HyperGet-Setup-.+\.exe$/i.test(x.name); })[0];
-      var ver = String(winRel.tag_name).replace(/^v/i, '');
-      var text = 'Published Windows v' + ver + ', ' + Math.round(a.size / 1048576) + ' MB';
-      ['dlBtn', 'dlBtn2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.href = a.browser_download_url; });
-      document.getElementById('dlMeta').textContent = text + '. Windows 10/11 (64‑bit) & Android. No ads, no account, no tracking.';
-      document.getElementById('dlMeta2').textContent = text;
-      var badge = document.getElementById('relBadge');
-      if (badge) badge.textContent = 'Latest published Windows: v' + ver;
-      var rFile = document.getElementById('relFile');
-      if (rFile) rFile.innerHTML = 'Windows: <code>' + a.name + '</code>';
-    }
-    var apkRel = pub.filter(function (rel) { return (rel.assets || []).some(function (x) { return /\.apk$/i.test(x.name); }); }).sort(cmpSemverDesc)[0];
-    if (apkRel) {
-      var apk = apkRel.assets.filter(function (x) { return /\.apk$/i.test(x.name); })[0];
-      var apkVer = String(apkRel.tag_name).replace(/^android-v?/i, '').replace(/^v/i, '');
-      ['apkBtn', 'apkBtn2'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) { el.href = apk.browser_download_url; el.textContent = 'Android APK (v' + apkVer + ')'; }
+  function cmpSemverDesc(a, b) {
+    var d = cmpSemverArr(parseSemver(a.tag_name), parseSemver(b.tag_name));
+    return d !== 0 ? d : String(b.published_at || '').localeCompare(String(a.published_at || ''));
+  }
+  function fmtRelDate(iso) {
+    if (!iso) return 'Latest';
+    try {
+      var d = new Date(iso);
+      return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    } catch (e) { return 'Latest'; }
+  }
+  function parseReleaseToEntry(rel, isAndroid) {
+    var rawVer = String(rel.tag_name || '').replace(/^android-v?/i, '').replace(/^v/i, '');
+    var verKey = isAndroid ? ('android-' + rawVer) : rawVer;
+    var lines = String(rel.body || '').replace(/\r/g, '').split('\n').map(function (l) { return l.trim(); }).filter(function (l) {
+      return l && !/^=+$/.test(l) && !/^full changelog:/i.test(l) && !/^hyperget\s+v?\d/i.test(l);
+    });
+    var bullets = lines.filter(function (l) { return /^[-*•]\s+/.test(l); }).map(function (l) { return l.replace(/^[-*•]\s+/, '').replace(/\*\*/g, '').replace(/`/g, ''); });
+    var headline = String(rel.name || (isAndroid ? 'HyperGet Android v' + rawVer : 'HyperGet v' + rawVer)).replace(/^HyperGet\s+(?:Android\s+)?v?[\d.]+\s*[-–:]?\s*/i, '').trim();
+    if (!headline) headline = (isAndroid ? 'HyperGet Android v' + rawVer : 'HyperGet v' + rawVer) + ' Release';
+    var highlights = [];
+    var fixes = [];
+    bullets.forEach(function (b) {
+      var parts = b.split(/:\s+/, 2);
+      if (highlights.length < 2 && parts.length === 2 && parts[0].length <= 48) {
+        highlights.push({ t: parts[0].trim(), d: parts[1].trim() });
+      } else {
+        fixes.push(b);
+      }
+    });
+    if (!highlights.length) {
+      highlights.push({
+        t: isAndroid ? 'Android APK Release' : 'Latest Windows Release',
+        d: lines[0] ? lines[0].replace(/\*\*/g, '').replace(/`/g, '') : ('Published ' + (isAndroid ? 'Android' : 'Windows') + ' build v' + rawVer + ' on GitHub Releases.')
       });
-      var heroApk = document.getElementById('apkHeroVer');
-      if (heroApk) heroApk.textContent = 'Android v' + apkVer;
-      var apkEl = document.getElementById('apkFile');
-      if (apkEl) apkEl.innerHTML = 'Android: <code>' + apk.name + '</code> (' + Math.round(apk.size / 1048576) + ' MB, SHA‑256 verified)';
     }
-  }).catch(function () {});
+    var blob = (headline + ' ' + bullets.join(' ')).toLowerCase();
+    var tags = [];
+    if (/torrent|peer|tracker|magnet|libtorrent/.test(blob)) tags.push('torrent');
+    if (/youtube|video|clip|sponsor|ffmpeg|aria2|yt-dlp/.test(blob)) tags.push('video');
+    if (/browser|adblock|tab|cookie|sniffer/.test(blob)) tags.push('browser');
+    if (!tags.length) tags.push('theme');
+    return { version: verKey, date: fmtRelDate(rel.published_at), tags: tags, headline: headline, highlights: highlights, fixes: fixes };
+  }
+  function updateSpotlight(item, apkVer) {
+    var spot = document.getElementById('clSpotlight');
+    if (!spot || !item) return;
+    spot.innerHTML = '';
+    var top = document.createElement('div');
+    top.className = 'cl-spot-top';
+    var badge = document.createElement('span');
+    badge.className = 'ver-badge';
+    badge.textContent = '★ v' + item.version.replace(/^android-/i, 'Android ') + ' Latest Changelog';
+    var dt = document.createElement('span');
+    dt.className = 'ver-date';
+    dt.textContent = item.date;
+    top.appendChild(badge); top.appendChild(dt);
+    var h3 = document.createElement('h3');
+    h3.textContent = item.headline;
+    var grid = document.createElement('div');
+    grid.className = 'cl-hi-grid';
+    item.highlights.slice(0, 2).forEach(function (h) {
+      var box = document.createElement('div');
+      box.className = 'cl-hi';
+      var b = document.createElement('b');
+      b.textContent = '⚡ ' + h.t;
+      var sp = document.createElement('span');
+      sp.textContent = h.d;
+      box.appendChild(b); box.appendChild(sp);
+      grid.appendChild(box);
+    });
+    spot.appendChild(top); spot.appendChild(h3); spot.appendChild(grid);
+    if (item.fixes && item.fixes.length) {
+      var ul = document.createElement('ul');
+      ul.className = 'cl-fixes';
+      item.fixes.slice(0, 5).forEach(function (fx) {
+        var li = document.createElement('li');
+        li.textContent = fx;
+        ul.appendChild(li);
+      });
+      spot.appendChild(ul);
+    }
+    var clSub = document.getElementById('clSub');
+    if (clSub) {
+      clSub.innerHTML = 'Full release history—always synced with the latest release: <b>v' + item.version.replace(/^android-/i, '') + '</b>' + (apkVer ? ' &amp; <b>Android v' + apkVer + '</b>' : '') + ' back to <b>v1.0.0</b>.';
+    }
+  }
 
   // Changelog renderer with filter, search, and show more
   var clList = document.getElementById('clList');
@@ -994,6 +1051,76 @@ var HG_CHANGELOG = [
   if (clSearch) clSearch.addEventListener('input', renderChangelog);
   if (clMoreBtn) clMoreBtn.onclick = function () { showAll = !showAll; renderChangelog(); };
   renderChangelog();
+
+  // Fetch latest published releases from GitHub and keep BOTH downloads + changelog synced automatically
+  fetch('https://api.github.com/repos/DX-NINJA/HyperGet/releases?per_page=30', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (rels) {
+    if (!Array.isArray(rels)) return;
+    var pub = rels.filter(function (rel) { return !rel.draft && !rel.prerelease; });
+    var known = {};
+    HG_CHANGELOG.forEach(function (it) { known[String(it.version).toLowerCase()] = true; });
+    var added = false;
+    var latestWinEntry = null;
+    var latestWinVerNum = [1, 8, 3]; // current bundled spotlight version
+
+    var winRels = pub.filter(function (rel) { return (rel.assets || []).some(function (x) { return /^HyperGet-Setup-.+\.exe$/i.test(x.name); }); }).sort(cmpSemverDesc);
+    var winRel = winRels[0];
+    if (winRel) {
+      var a = winRel.assets.filter(function (x) { return /^HyperGet-Setup-.+\.exe$/i.test(x.name); })[0];
+      var ver = String(winRel.tag_name).replace(/^v/i, '');
+      var text = 'Published Windows v' + ver + ', ' + Math.round(a.size / 1048576) + ' MB';
+      ['dlBtn', 'dlBtn2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.href = a.browser_download_url; });
+      document.getElementById('dlMeta').textContent = text + '. Windows 10/11 (64‑bit) & Android. No ads, no account, no tracking.';
+      document.getElementById('dlMeta2').textContent = text;
+      var badge = document.getElementById('relBadge');
+      if (badge) badge.textContent = 'Latest published Windows: v' + ver;
+      var rFile = document.getElementById('relFile');
+      if (rFile) rFile.innerHTML = 'Windows: <code>' + a.name + '</code>';
+    }
+
+    var apkRels = pub.filter(function (rel) { return (rel.assets || []).some(function (x) { return /\.apk$/i.test(x.name); }); }).sort(cmpSemverDesc);
+    var apkRel = apkRels[0];
+    var apkVer = null;
+    if (apkRel) {
+      var apk = apkRel.assets.filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+      apkVer = String(apkRel.tag_name).replace(/^android-v?/i, '').replace(/^v/i, '');
+      ['apkBtn', 'apkBtn2'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.href = apk.browser_download_url; el.textContent = 'Android APK (v' + apkVer + ')'; }
+      });
+      var heroApk = document.getElementById('apkHeroVer');
+      if (heroApk) heroApk.textContent = 'Android v' + apkVer;
+      var apkEl = document.getElementById('apkFile');
+      if (apkEl) apkEl.innerHTML = 'Android: <code>' + apk.name + '</code> (' + Math.round(apk.size / 1048576) + ' MB, SHA‑256 verified)';
+    }
+
+    // Prepend any newer published releases into HG_CHANGELOG automatically
+    pub.slice().sort(cmpSemverDesc).reverse().forEach(function (rel) {
+      var isApk = (rel.assets || []).some(function (x) { return /\.apk$/i.test(x.name); }) || /^android-/i.test(rel.tag_name);
+      var entry = parseReleaseToEntry(rel, isApk);
+      var k = entry.version.toLowerCase();
+      if (!known[k]) {
+        HG_CHANGELOG.unshift(entry);
+        known[k] = true;
+        added = true;
+      }
+      if (!isApk && cmpSemverArr(parseSemver(rel.tag_name), latestWinVerNum) < 0) {
+        latestWinVerNum = parseSemver(rel.tag_name);
+        latestWinEntry = entry;
+      }
+    });
+
+    if (latestWinEntry) {
+      var navVer = document.getElementById('navVer');
+      if (navVer) navVer.textContent = 'v' + latestWinEntry.version;
+      var winHeroVer = document.getElementById('winHeroVer');
+      if (winHeroVer) winHeroVer.textContent = 'v' + latestWinEntry.version;
+      updateSpotlight(latestWinEntry, apkVer);
+    } else if (apkVer) {
+      var clSub = document.getElementById('clSub');
+      if (clSub) clSub.innerHTML = 'Full release history straight from the app changelog—from <b>v1.8.3</b> &amp; <b>Android v' + apkVer + '</b> back to <b>v1.0.0</b>.';
+    }
+    if (added) renderChangelog();
+  }).catch(function () {});
 
   // Back to top
   var topBtn = document.getElementById('toTop');
